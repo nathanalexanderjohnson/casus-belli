@@ -1,6 +1,7 @@
 // Import document classes.
 import { CasusBelliActor } from './documents/actor.mjs';
 import { CasusBelliItem } from './documents/item.mjs';
+import { CasusBelliCombat } from './documents/combat.mjs';
 // Import sheet classes.
 import { CasusBelliActorSheet } from './sheets/actor-sheet.mjs';
 import { CasusBelliItemSheet } from './sheets/item-sheet.mjs';
@@ -8,6 +9,7 @@ import { CasusBelliItemSheet } from './sheets/item-sheet.mjs';
 import { preloadHandlebarsTemplates } from './helpers/templates.mjs';
 import { CASUSBELLI } from './helpers/config.mjs';
 import { migrateWorldSamuraiLists } from './helpers/samurai.mjs';
+import { applyCondition, onConditionUpdated, registerConditions, removeCondition } from './helpers/conditions.mjs';
 // Import DataModel classes
 import * as models from './data/_module.mjs';
 
@@ -22,6 +24,8 @@ Hooks.once('init', function () {
     CasusBelliActor,
     CasusBelliItem,
     rollItemMacro,
+    applyCondition,
+    removeCondition,
   };
   game['casus-belli'] = game.casusBelli;
 
@@ -38,8 +42,13 @@ Hooks.once('init', function () {
     decimals: 2,
   };
 
+  // Combat conditions replace Foundry's default token status effects.
+  registerConditions();
+  Hooks.on('updateActiveEffect', onConditionUpdated);
+
   // Define custom Document and DataModel classes
   CONFIG.Actor.documentClass = CasusBelliActor;
+  CONFIG.Combat.documentClass = CasusBelliCombat;
 
   // Note that you don't need to declare a DataModel
   // for the base actor/item classes - they are included

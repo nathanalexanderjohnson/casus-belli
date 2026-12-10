@@ -125,6 +125,9 @@ export class CasusBelliActorSheet extends ActorSheet {
     // Arcane Might inputs edit the entered value; show the effective one when flaws change it.
     context.arcaneMightModified = actorData.type === 'character'
       && context.system.arcaneMight !== context.system.arcaneMightBase;
+    context.speedModified = actorData.type === 'character'
+      && context.system.speed?.effective !== undefined
+      && context.system.speed.effective !== context.system.speed.value;
 
     // Adding a pointer to CONFIG.CASUSBELLI
     context.config = CONFIG.CASUSBELLI;
@@ -1011,110 +1014,17 @@ export class CasusBelliActorSheet extends ActorSheet {
       return roll;
     }
 
-    // Handle system-value rolls (Arcane Might, Sense the Unseen, Arcane Lore)
+    // Handle system-value rolls (Arcane Might, Sense the Unseen, Arcane Lore, Arithmetic Spark)
     if (dataset.rollType === 'system-value') {
       const valuePath = dataset.valuePath;
-      const value = foundry.utils.getProperty(this.actor.system, valuePath);
-      if (!value) return;
-
-      const rollData = this.actor.getRollData();
-
-      const buildOptions = () => {
-        let options = '<option value="">None (Single Roll)</option>';
-        const defaultSecond = dataset.defaultSecond;
-
-        for (const [attrKey, attrLabel] of Object.entries(CONFIG.CASUSBELLI.attributes)) {
-          const displayName = game.i18n.localize(attrLabel);
-          const abbr = game.i18n.localize(CONFIG.CASUSBELLI.attributeAbbreviations[attrKey]);
-          const selected = attrKey === defaultSecond ? ' selected' : '';
-          options += `<option value="${attrKey}"${selected}>${displayName} (${abbr})</option>`;
-        }
-
-        for (const [skillKey, skillLabel] of Object.entries(CONFIG.CASUSBELLI.skills)) {
-          const displayName = game.i18n.localize(skillLabel);
-          options += `<option value="${skillKey}">${displayName}</option>`;
-        }
-
-        return options;
-      };
-
-      const dialogContent = `
-        <form>
-          <div class="form-group">
-            <label>Target Number:</label>
-            <input type="number" name="tn" value="6" min="1" max="10"/>
-          </div>
-          <div class="form-group">
-            <label>Dice Modifier:</label>
-            <input type="number" name="diceMod" value="0"/>
-          </div>
-          <div class="form-group">
-            <label>Combine with (optional):</label>
-            <select name="secondKey">${buildOptions()}</select>
-          </div>
-        </form>
-      `;
-
-      new Dialog({
-        title: `Roll ${dataset.label}`,
-        content: dialogContent,
-        classes: ['casus-belli', 'casus-belli-roll-dialog'],
-        buttons: {
-          roll: {
-            label: "Roll",
-            callback: async (html) => {
-              const tn = parseInt(html.find('[name="tn"]').val()) || 6;
-              const diceMod = parseInt(html.find('[name="diceMod"]').val()) || 0;
-              const secondKey = html.find('[name="secondKey"]').val();
-
-              let totalDice = value;
-              let flavor = `${dataset.label} (TN ${tn})`;
-
-              if (secondKey) {
-                const secondValue = rollData[secondKey]?.value;
-                if (secondValue) {
-                  totalDice += secondValue;
-
-                  let secondLabel = '';
-                  if (CONFIG.CASUSBELLI.attributes[secondKey]) {
-                    secondLabel = game.i18n.localize(CONFIG.CASUSBELLI.attributes[secondKey]);
-                  } else if (CONFIG.CASUSBELLI.skills[secondKey]) {
-                    secondLabel = game.i18n.localize(CONFIG.CASUSBELLI.skills[secondKey]);
-                  }
-
-                  flavor = `${dataset.label} + ${secondLabel} (TN ${tn})`;
-                }
-              }
-
-              if (diceMod !== 0) {
-                totalDice += diceMod;
-                const modSign = diceMod > 0 ? `+${diceMod}` : `${diceMod}`;
-                flavor += ` [${modSign} dice]`;
-              }
-
-              totalDice = Math.max(1, totalDice);
-
-              const formula = `${totalDice}d10cs>=${tn}`;
-              const roll = new Roll(formula, rollData);
-              await roll.evaluate();
-              roll.toMessage({
-                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                flavor: flavor,
-                content: formatRollContent(roll, tn),
-                rollMode: game.settings.get('core', 'rollMode'),
-                flags: {
-                  'casus-belli': {
-                    actorId: this.actor.id,
-                    tn: tn,
-                  },
-                },
-              });
-            }
-          }
-        },
-        default: "roll"
-      }).render(true);
-      return;
+      const value = Number(foundry.utils.getProperty(this.actor.system, valuePath)) || 0;
+      if (value <= 0) return;
+      return openRollDialog(this.actor, {
+        key: valuePath,
+        value,
+        label: dataset.label,
+        defaultSecond: dataset.defaultSecond ?? '',
+      });
     }
 
     // Handle attribute and skill rolls (and the ninja ability roll: Arcane Might + Agility)

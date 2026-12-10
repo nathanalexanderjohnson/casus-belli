@@ -2424,7 +2424,8 @@
   flex-wrap: wrap;
 }
 .casus-belli .miko-tile,
-.casus-belli .ninja-header-row .arcane-might-box {
+.casus-belli .ninja-header-row .arcane-might-box,
+.casus-belli .speed-resource {
   position: relative;
 }
 .casus-belli .arcane-might-effective {

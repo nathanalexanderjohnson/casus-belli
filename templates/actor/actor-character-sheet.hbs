@@ -70,9 +70,10 @@
         </div>
 
         {{!-- Row 2: paired beneath their row-1 partners --}}
-        <div class="resource">
+        <div class="resource speed-resource">
           <label for="system.speed.value" class="resource-label">Speed</label>
           <input type="text" name="system.speed.value" value="{{system.speed.value}}" data-dtype="Number"/>
+          {{#if speedModified}}<span class="arcane-might-effective" title="Speed under your conditions (Stunned halves it; Prone is a crawl of one)">({{system.speed.effective}})</span>{{/if}}
         </div>
 
         <div class="resource">

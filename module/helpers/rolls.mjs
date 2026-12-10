@@ -5,6 +5,8 @@
  * and every pair of 10s adds two bonus successes (a crit).
  */
 
+import { conditionRollHtml, conditionRollModifiers, postAutoFail } from './conditions.mjs';
+
 const escape = (value) => Handlebars.escapeExpression(String(value ?? ''));
 
 /**
@@ -291,6 +293,7 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
       </div>
       ${ninjaHtml}
       ${mikoHtml}
+      ${conditionRollHtml(actor, [key, defaultSecond].filter(Boolean))}
     </form>
   `;
 
@@ -325,6 +328,13 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
 
     const keys = [primaryKey, secondKey].filter(Boolean);
     const notes = [];
+
+    // Conditions: a Stunned creature fails everything but Instant actions, before anything is spent.
+    const conditionMods = conditionRollModifiers(actor, checked, keys);
+    if (conditionMods.autoFail) {
+      await postAutoFail(actor, flavor, conditionMods.autoFail);
+      return;
+    }
 
     if (isNinja) {
       const involvesNinjaSkill = keys.some((k) => k in config.ninjaSkills || k === 'arcaneMight');
@@ -362,6 +372,10 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
     if (diceMod !== 0) {
       totalDice += diceMod;
       flavor += ` [${diceMod > 0 ? `+${diceMod}` : diceMod} dice]`;
+    }
+    if (conditionMods.dice !== 0) {
+      totalDice += conditionMods.dice;
+      flavor += ` [${conditionMods.notes.join(', ')}]`;
     }
     totalDice = Math.max(1, totalDice);
 

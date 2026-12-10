@@ -1,5 +1,6 @@
 import { syncClassEffects } from '../helpers/class-effects.mjs';
 import { validateTraditionChange } from '../helpers/miko.mjs';
+import { applyCondition, findCondition, isCondition, promptActiveCondition } from '../helpers/conditions.mjs';
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -38,6 +39,34 @@ export class CasusBelliActor extends Actor {
         return false;
       }
     }
+  }
+
+  /**
+   * Casus Belli conditions follow their own rules when applied (progressions, durations, Vulnerable
+   * ranks). Clicking an active condition in the Token HUD asks whether the creature suffers it again
+   * or recovers; the HUD is recognised by the `overlay` option it always passes.
+   * @inheritDoc
+   */
+  async toggleStatusEffect(statusId, options = {}) {
+    if (!isCondition(statusId)) return super.toggleStatusEffect(statusId, options);
+    const { active, overlay = false } = options;
+    const existing = findCondition(this, statusId);
+
+    if (existing) {
+      if (active === true) return true;
+      const fromHud = active === false && Object.hasOwn(options, 'overlay');
+      const choice = fromHud ? await promptActiveCondition(this, statusId) : 'remove';
+      if (choice === 'again') return Boolean(await applyCondition(this, statusId, { overlay }));
+      if (choice === 'reduce') {
+        await existing.delete();
+        return Boolean(await applyCondition(this, CONFIG.CASUSBELLI.conditions[statusId].reducesTo));
+      }
+      if (choice === 'remove') await existing.delete();
+      return Boolean(findCondition(this, statusId));
+    }
+
+    if (active === false) return false;
+    return Boolean(await applyCondition(this, statusId, { overlay }));
   }
 
   /** @inheritDoc */

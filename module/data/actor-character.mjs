@@ -253,6 +253,14 @@ export default class CasusBelliCharacter extends CasusBelliActorBase {
     this.arcaneMightBase = this.arcaneMight ?? 0;
     this.arcaneMight = Math.ceil((this.arcaneMight ?? 0) + (this.arcaneMightModifier ?? 0));
 
+    // Movement under conditions, kept apart from the entered speed for the same reason:
+    // Stunned halves it (rounded up) and Prone limits you to a crawl of one.
+    const statuses = this.parent?.statuses ?? new Set();
+    let speed = this.speed?.value ?? 0;
+    if (statuses.has('stunned')) speed = Math.ceil(speed / 2);
+    if (statuses.has('prone')) speed = Math.min(speed, 1);
+    if (this.speed) this.speed.effective = speed;
+
     // Loop through attributes, and add their modifiers to our sheet output.
     for (const key in this.attributes) {
       // Calculate the modifier using d20 rules.
