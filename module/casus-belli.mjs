@@ -1,7 +1,7 @@
 // Import document classes.
 import { CasusBelliActor } from './documents/actor.mjs';
 import { CasusBelliItem } from './documents/item.mjs';
-import { CasusBelliCombat } from './documents/combat.mjs';
+import { CasusBelliCombat, CasusBelliCombatant, CasusBelliInitiativeRoll } from './documents/combat.mjs';
 // Import sheet classes.
 import { CasusBelliActorSheet } from './sheets/actor-sheet.mjs';
 import { CasusBelliItemSheet } from './sheets/item-sheet.mjs';
@@ -42,9 +42,10 @@ Hooks.once('init', function () {
    * Set an initiative formula for the system
    * @type {String}
    */
+  // Initiative: a Wits + Agility pool at TN 6; the result is the number of successes.
   CONFIG.Combat.initiative = {
-    formula: '1d10 + @agi.value',
-    decimals: 2,
+    formula: '(max(1, @wit.value + @agi.value))d10cs>=6',
+    decimals: 0,
   };
 
   // Combat conditions replace Foundry's default token status effects.
@@ -65,6 +66,9 @@ Hooks.once('init', function () {
   // Define custom Document and DataModel classes
   CONFIG.Actor.documentClass = CasusBelliActor;
   CONFIG.Combat.documentClass = CasusBelliCombat;
+  CONFIG.Combatant.documentClass = CasusBelliCombatant;
+  // Initiative rolls count crits; registered so chat messages rebuild them with the same total.
+  CONFIG.Dice.rolls.push(CasusBelliInitiativeRoll);
 
   // Note that you don't need to declare a DataModel
   // for the base actor/item classes - they are included

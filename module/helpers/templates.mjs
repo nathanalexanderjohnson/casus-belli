@@ -24,5 +24,6 @@ export const preloadHandlebarsTemplates = async function () {
     'systems/casus-belli/templates/item/parts/item-effects.hbs',
     'systems/casus-belli/templates/item/parts/item-traits.hbs',
     'systems/casus-belli/templates/actor/parts/actor-weapons.hbs',
+    'systems/casus-belli/templates/actor/parts/actor-mounts.hbs',
   ]);
 };

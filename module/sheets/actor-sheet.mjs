@@ -573,6 +573,8 @@ export class CasusBelliActorSheet extends ActorSheet {
       }
       // Append to armors.
       else if (i.type === 'armor') {
+        // The Wt column shows the weight as worn (per-location Weight × locations).
+        i.wornWeight = CONFIG.Item.dataModels.armor.wornWeight(i.system);
         armors.push(i);
       }
       // Append to boons or banes.

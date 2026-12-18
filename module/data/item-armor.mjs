@@ -33,6 +33,20 @@ export default class CasusBelliArmor extends CasusBelliItemBase {
   }
 
   /**
+   * Weight of the armor as worn: its per-location Weight once for each location ticked.
+   * @returns {number}
+   */
+  get wornWeight() {
+    return CasusBelliArmor.wornWeight(this);
+  }
+
+  /** wornWeight for plain armor data (the sheet's item objects). */
+  static wornWeight(system) {
+    const locations = CONFIG.CASUSBELLI.bodyLocations.filter((loc) => system?.[loc.field]).length;
+    return Math.round((Number(system?.weight) || 0) * locations * 100) / 100;
+  }
+
+  /**
    * Returns a human-readable string of worn locations.
    * @returns {string}
    */

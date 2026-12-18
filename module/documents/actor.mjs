@@ -123,9 +123,15 @@ export class CasusBelliActor extends Actor {
             totalWeight += itemWeight * itemQuantity;
           }
         } else if (item.type === 'armor') {
-          const armorWeight = Number(item.system?.weight ?? 0);
-          if (!Number.isNaN(armorWeight)) {
-            totalWeight += armorWeight;
+          // Weight is per location: counted once for each location the armor is worn on.
+          // Unequipped armor doesn't count.
+          if (item.system?.equipped) totalWeight += Number(item.system?.wornWeight) || 0;
+        } else if (item.type === 'weapon') {
+          // Weapons count whether or not they're equipped: "equipped" means wielded, not carried.
+          const weaponWeight = Number(item.system?.weight ?? 0);
+          const weaponQuantity = Number(item.system?.quantity ?? 1);
+          if (!Number.isNaN(weaponWeight) && !Number.isNaN(weaponQuantity)) {
+            totalWeight += weaponWeight * weaponQuantity;
           }
         } else if (item.type === 'gadget') {
           const gadgetWeight = Number(item.system?.weight ?? 0);

@@ -209,7 +209,12 @@
           </ol>
         </div>
 
-        {{!-- Wounds: below professional skills --}}
+        {{!-- Weapons: below the skills, above the wounds --}}
+        <div class="weapons-section">
+          {{> "systems/casus-belli/templates/actor/parts/actor-weapons.hbs"}}
+        </div>
+
+        {{!-- Wounds: below the weapons --}}
         <div class="wounds-section">
           <ol class="items-list wounds-list">
             <li class="item flexrow items-header">
@@ -266,7 +271,7 @@
           {{> "systems/casus-belli/templates/actor/parts/actor-armor.hbs"}}
         </div>
       </div>
-      {{> "systems/casus-belli/templates/actor/parts/actor-weapons.hbs"}}
+      {{> "systems/casus-belli/templates/actor/parts/actor-mounts.hbs"}}
       {{> "systems/casus-belli/templates/actor/parts/actor-items.hbs"}}
     </div>
 
