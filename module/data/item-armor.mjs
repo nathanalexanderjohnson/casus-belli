@@ -23,6 +23,12 @@ export default class CasusBelliArmor extends CasusBelliItemBase {
     schema.locationChest = new fields.BooleanField({ required: true, initial: false });
     schema.locationLegs  = new fields.BooleanField({ required: true, initial: false });
 
+    // Castle Smithy details
+    schema.layer     = new fields.StringField({ required: true, blank: true, initial: '' }); // CONFIG.CASUSBELLI.armorLayers key
+    schema.setWeight = new fields.NumberField({ required: true, nullable: true, initial: null, min: 0 }); // Weight of the full set
+    schema.traits    = new fields.StringField({ required: true, blank: true, initial: '' });
+    schema.cost      = new fields.StringField({ required: true, blank: true, initial: '' });
+
     return schema;
   }
 

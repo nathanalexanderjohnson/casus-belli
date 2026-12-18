@@ -1,0 +1,30 @@
+{
+  "_id": "0VEwPhX7bo5mH71K",
+  "_key": "!items!0VEwPhX7bo5mH71K",
+  "name": "Cloth Gambeson",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-leather-stitched.webp",
+  "system": {
+    "description": "<p>Skin layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p>",
+    "weight": 0.5,
+    "equipped": false,
+    "avs": 2,
+    "avp": 3,
+    "avb": 4,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "skin",
+    "setWeight": 2,
+    "traits": "",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

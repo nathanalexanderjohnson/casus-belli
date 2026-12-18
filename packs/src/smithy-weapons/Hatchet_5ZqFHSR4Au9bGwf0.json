@@ -1,0 +1,38 @@
+{
+  "_id": "5ZqFHSR4Au9bGwf0",
+  "_key": "!items!5ZqFHSR4Au9bGwf0",
+  "name": "Hatchet",
+  "type": "weapon",
+  "img": "icons/weapons/axes/axe-broad-simple.webp",
+  "system": {
+    "description": "<ul><li><strong>Throwing</strong>: Able to be thrown without a penalty</li></ul>",
+    "category": "axe",
+    "weaponType": "Axe",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "10",
+    "traits": "Throwing",
+    "weaponLength": "short",
+    "swingTn": 6,
+    "thrustTn": 8,
+    "defense": 7,
+    "swingDamage": "4s",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "3ZAZvdYYGV1PQTaR",
+  "sort": 2100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

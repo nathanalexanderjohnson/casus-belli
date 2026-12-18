@@ -1,0 +1,38 @@
+{
+  "_id": "CuLj06GIy7rHRCZj",
+  "_key": "!items!CuLj06GIy7rHRCZj",
+  "name": "Tower Shield",
+  "type": "weapon",
+  "img": "icons/equipment/shield/heater-wooden-worn.webp",
+  "system": {
+    "description": "<ul><li><strong>Anti-Projectile 3</strong>: Reduce the Block TN by X against arrows</li><li><strong>Formation Fighting</strong>: Reduce the Block TN by one when fighting in formation</li><li><strong>Emplacable</strong>: Able to be planted in the ground and hid behind granting you its AV when being fired at by ranged attacks in the direction it is protecting.</li></ul>",
+    "category": "shield",
+    "weaponType": "Shield",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "20",
+    "traits": "Anti-Projectile 3, Formation Fighting, Emplacable",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": null,
+    "range": null,
+    "blockTn": 7,
+    "bashTn": 8,
+    "av": 2,
+    "hardness": 7,
+    "size": "Large",
+    "damage": "3b"
+  },
+  "effects": [],
+  "folder": "Y92NBfIu8bts4tbu",
+  "sort": 4200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

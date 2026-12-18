@@ -1,0 +1,33 @@
+{
+  "_id": "pXs4G4tLBPQG34Iy",
+  "_key": "!items!pXs4G4tLBPQG34Iy",
+  "name": "Reckless Blow",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Make a Swing or Thrust and add dice to the attack as if you had spent Tempo on it (does not stack with Tempo). After the maneuver is resolved you are Off-Balance until the end of your next turn. You cannot perform this Maneuver while Off-Balance or Prone.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon and not Unbalanced",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": "always"
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

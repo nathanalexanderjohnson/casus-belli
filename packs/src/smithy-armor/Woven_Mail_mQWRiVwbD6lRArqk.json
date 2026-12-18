@@ -1,0 +1,30 @@
+{
+  "_id": "mQWRiVwbD6lRArqk",
+  "_key": "!items!mQWRiVwbD6lRArqk",
+  "name": "Woven Mail",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-metal-scaled-grey.webp",
+  "system": {
+    "description": "<p>Middle layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Hard</strong>: Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.</li></ul>",
+    "weight": 1,
+    "equipped": false,
+    "avs": 5,
+    "avp": 3,
+    "avb": 1,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "middle",
+    "setWeight": 4,
+    "traits": "Hard",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

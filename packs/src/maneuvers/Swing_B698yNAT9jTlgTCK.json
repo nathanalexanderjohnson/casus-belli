@@ -1,0 +1,33 @@
+{
+  "_id": "B698yNAT9jTlgTCK",
+  "_key": "!items!B698yNAT9jTlgTCK",
+  "name": "Swing",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Swing your weapon at a target using your swing Difficulty. Upon a successful strike deal damage using the your weapon's slashing damage stat.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of being swung",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

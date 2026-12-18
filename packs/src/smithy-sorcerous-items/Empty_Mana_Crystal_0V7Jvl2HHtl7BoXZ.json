@@ -1,0 +1,22 @@
+{
+  "_id": "0V7Jvl2HHtl7BoXZ",
+  "_key": "!items!0V7Jvl2HHtl7BoXZ",
+  "name": "Empty Mana Crystal",
+  "type": "item",
+  "img": "icons/commodities/gems/gem-faceted-round-white.webp",
+  "system": {
+    "description": "",
+    "quantity": 1,
+    "weight": 0,
+    "equipped": false,
+    "weaponLength": "",
+    "cost": "25"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

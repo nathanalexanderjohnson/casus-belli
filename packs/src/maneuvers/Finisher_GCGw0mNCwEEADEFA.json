@@ -1,0 +1,35 @@
+{
+  "_id": "GCGw0mNCwEEADEFA",
+  "_key": "!items!GCGw0mNCwEEADEFA",
+  "name": "Finisher",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Execute a Swing or Thrust adding dice as if you had spent Tempo to improve the attack. On a hit add three to the damage of the attack. After performing this attack your turn ends and you may not perform any other actions save for Instant actions until the start of your next turn.</p>",
+    "tier": "master",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a Swing or Thrust",
+    "tags": [
+      "Tempo"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": "always"
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 4500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

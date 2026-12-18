@@ -6,6 +6,10 @@
  */
 
 import { conditionRollHtml, conditionRollModifiers, postAutoFail } from './conditions.mjs';
+import { boutRollHtml, boutRollModifiers } from './bouts.mjs';
+import { GRIT_OUTCOME_HTML, gritFlags } from './damage.mjs';
+import { DEFENSE_OUTCOME_HTML, allyDefenseManeuver, attackCardHtml, attackFlags, attackMessage, defenseFlags, defenseRollHtml, isAttackManeuver, isDefenseManeuver } from './defense.mjs';
+import { bindManeuverDialog, maneuverStamina, maneuverBlocker, maneuverCardHtml, maneuverRollContext, maneuverRollHtml, parryWarning, payManeuver, recordParry } from './maneuvers.mjs';
 
 const escape = (value) => Handlebars.escapeExpression(String(value ?? ''));
 
@@ -31,7 +35,7 @@ export function countSuccesses(roll) {
  *                                           pairing for crits (Beloved Above All)
  * @returns {string}
  */
-export function formatRollContent(roll, tn = null, { minSuccesses = 0, bonusSuccesses = 0, bonusAreTens = false } = {}) {
+export function formatRollContent(roll, tn = null, { minSuccesses = 0, bonusSuccesses = 0, bonusAreTens = false, innerContent = '' } = {}) {
   const { successes: baseSuccesses, dice } = countSuccesses(roll);
   const extra = bonusSuccessTotal(roll, bonusSuccesses, bonusAreTens);
   const critCount = Math.floor((dice.filter((r) => r === 10).length + (bonusAreTens ? bonusSuccesses : 0)) / 2);
@@ -72,6 +76,7 @@ export function formatRollContent(roll, tn = null, { minSuccesses = 0, bonusSucc
       </div>
       ${bonusHtml}
       ${foresightHtml}
+      ${innerContent}
     </div>
   `;
 }
@@ -119,14 +124,16 @@ export function bonusSuccessTotal(roll, bonusSuccesses, bonusAreTens) {
  * @param {string} [options.extraContent]  Extra HTML appended under the result
  * @returns {Promise<Roll>}
  */
-export async function rollPool(actor, { dice, tn, flavor, minSuccesses = 0, bonusSuccesses = 0, bonusAreTens = false, extraContent = '' }) {
+export async function rollPool(actor, { dice, tn, flavor, minSuccesses = 0, bonusSuccesses = 0, bonusAreTens = false, extraContent = '', innerContent = '', flags = {} }) {
   const formula = `${Math.max(1, dice)}d10cs>=${tn}`;
   const roll = new Roll(formula, actor.getRollData());
   await roll.evaluate();
+  // The total shown on the card (automatic successes and crits included, Foresight's floor applied).
+  const successes = Math.max(countSuccesses(roll).successes + bonusSuccessTotal(roll, bonusSuccesses, bonusAreTens), minSuccesses);
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
     flavor,
-    content: formatRollContent(roll, tn, { minSuccesses, bonusSuccesses, bonusAreTens }) + extraContent,
+    content: formatRollContent(roll, tn, { minSuccesses, bonusSuccesses, bonusAreTens, innerContent }) + extraContent,
     rollMode: game.settings.get('core', 'rollMode'),
     flags: {
       'casus-belli': {
@@ -135,6 +142,8 @@ export async function rollPool(actor, { dice, tn, flavor, minSuccesses = 0, bonu
         // Everything the automatic successes added (including crits they completed), so a
         // Luck re-roll's combined total stays correct.
         bonusSuccesses: bonusSuccessTotal(roll, bonusSuccesses, bonusAreTens),
+        successes,
+        ...flags,
       },
     },
   });
@@ -167,7 +176,12 @@ export function labelForKey(key) {
  * @param {string} options.label          Display label
  * @param {string} [options.defaultSecond] Key pre-selected as the second attribute/skill
  */
-export async function openRollDialog(actor, { key, value, label, defaultSecond = '' }) {
+export async function openRollDialog(actor, { key, value, label, defaultSecond = '', maneuver = null, defending = null, ally = false, gritFor = null, warnings = [] }) {
+  // A defense answers an attack message; it pre-selects the bout against the attacker.
+  const attack = maneuver && isDefenseManeuver(maneuver) ? attackMessage(defending) : null;
+  const attackerTokenId = attack?.flags['casus-belli'].attack.tokenId ?? null;
+  // Ally Defense: the defender's own Ally Defense maneuver (if known) adds its cost.
+  const allyManeuver = attack && ally ? allyDefenseManeuver(actor) : null;
   // Imported lazily to avoid a circular import (ninja.mjs imports this module).
   const ninja = await import('./ninja.mjs');
   const config = CONFIG.CASUSBELLI;
@@ -201,6 +215,17 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
     const selected = defaultSecond === 'spiritualism' ? ' selected' : '';
     options += `<option value="spiritualism"${selected}>Spiritualism</option>`;
   }
+  if (system.combatantRank) {
+    const selected = defaultSecond === 'combatantRank' ? ' selected' : '';
+    options += `<option value="combatantRank"${selected}>Combatant Rank</option>`;
+  }
+
+  // ── Tempo: spend it for extra dice (not on a maneuver that spends it, or already counts as spending it) ──
+  const tempoDice = config.tempoDice;
+  const canSpendTempo = system.tempo === true && !maneuver?.system.requiresTempo && maneuver?.system.roll.tempoDice !== 'always';
+  const tempoHtml = canSpendTempo
+    ? `<div class="form-group"><label><input type="checkbox" name="spendTempo"/> Spend Tempo (+${tempoDice} dice)</label></div>`
+    : '';
 
   // ── Ninja options ─────────────────────────────────────────────────────────
   let ninjaHtml = '';
@@ -277,8 +302,13 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
     mikoHtml += '</fieldset>';
   }
 
+  // Warnings (Block without a shield, Grit not known, ...) in red at the top; Parry's follows the weapon chosen.
+  const warningHtml = `<div class="cb-dialog-warnings">${warnings.map((w) => `<p class="cb-dialog-warning">${escape(w)}</p>`).join('')}<p class="cb-dialog-warning cb-parry-warning" hidden></p></div>`;
+
   const content = `
     <form>
+      ${warningHtml}
+      ${attack ? defenseRollHtml(attack.id, { ally: ally ? { maneuver: allyManeuver } : null }) : ''}
       <div class="form-group">
         <label>Target Number:</label>
         <input type="number" name="tn" value="${config.chakra.defaultTn}" min="1" max="10"/>
@@ -291,9 +321,12 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
         <label>Combine with (optional):</label>
         <select name="secondKey">${options}</select>
       </div>
+      ${tempoHtml}
+      ${maneuver ? maneuverRollHtml(actor, maneuver) : ''}
       ${ninjaHtml}
       ${mikoHtml}
-      ${conditionRollHtml(actor, [key, defaultSecond].filter(Boolean))}
+      ${boutRollHtml(actor, [key, defaultSecond].filter(Boolean), { maneuver, opponentTokenId: attackerTokenId })}
+      ${conditionRollHtml(actor, [key, defaultSecond].filter(Boolean), { defense: Boolean(maneuver && isDefenseManeuver(maneuver)) })}
     </form>
   `;
 
@@ -319,9 +352,32 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
       totalDice = spiritualism;
     }
 
+    // Maneuver: its weapon, attack, reach change and extra Stamina (paid below, once the roll is going ahead).
+    const fieldValue = (name) => field(name).val();
+    const man = maneuver ? maneuverRollContext(maneuver, fieldValue, checked) : null;
+    if (man) {
+      primaryLabel = `${man.label} (${primaryLabel.replace(/^.*\((.*)\)$/, '$1')})`;
+      const blocker = maneuverBlocker(actor, maneuver, man.extraStamina);
+      if (blocker) {
+        ui.notifications.warn(blocker);
+        return;
+      }
+      // Ally Defense: both costs must be affordable together.
+      if (allyManeuver) {
+        const total = maneuverStamina(maneuver, man.extraStamina) + maneuverStamina(allyManeuver);
+        const stamina = system.stamina?.value;
+        if (total > 0 && stamina !== undefined && stamina < total) {
+          ui.notifications.warn(`${maneuver.name} with ${allyManeuver.name} costs ${total} Stamina; ${actor.name} has ${stamina}.`);
+          return;
+        }
+      }
+    }
+
     let flavor = `${primaryLabel} (TN ${tn})`;
     if (secondKey) {
-      const secondValue = Number(rollData[secondKey]?.value ?? system[secondKey] ?? 0);
+      const secondValue = secondKey === 'combatantRank'
+        ? Number(system.combatantRank?.value ?? 0)
+        : Number(rollData[secondKey]?.value ?? system[secondKey] ?? 0);
       totalDice += secondValue;
       flavor = `${primaryLabel} + ${labelForKey(secondKey)} (TN ${tn})`;
     }
@@ -377,6 +433,40 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
       totalDice += conditionMods.dice;
       flavor += ` [${conditionMods.notes.join(', ')}]`;
     }
+    // Bout: −1 die per step between the weapon used and the bout's Combat Length.
+    const boutMods = boutRollModifiers(actor, fieldValue, checked, man);
+    totalDice += boutMods.dice;
+    if (boutMods.note) flavor += ` [${boutMods.note}]`;
+
+    // Maneuver dice, and Tempo: spending it (or a maneuver counting as spending it) adds dice; they don't stack.
+    let maneuverNotes = [];
+    if (man) {
+      const mod = maneuver.system.roll.diceMod;
+      if (mod) {
+        totalDice += mod;
+        flavor += ` [${maneuver.name} ${mod > 0 ? '+' : ''}${mod}]`;
+      }
+    }
+    const spendTempo = canSpendTempo && checked('spendTempo');
+    if (man?.tempoDice || spendTempo) {
+      totalDice += tempoDice;
+      flavor += ` [Tempo +${tempoDice}]`;
+    }
+    if (spendTempo) await actor.update({ 'system.tempo': false });
+    if (man) {
+      // Parry: once per round with each weapon. Warn, but let the roll go ahead.
+      const parried = parryWarning(actor, maneuver, man.weaponId);
+      if (parried) ui.notifications.warn(parried);
+      maneuverNotes = await payManeuver(actor, maneuver, man.extraStamina);
+      if (allyManeuver) maneuverNotes.push(...(await payManeuver(actor, allyManeuver)).map((n) => `${allyManeuver.name}: ${n}`));
+      await recordParry(actor, maneuver, man.weaponId);
+    }
+
+    // A maneuver may roll a fixed number of dice (Desperate Parry: a single die).
+    if (maneuver?.system.roll.fixedDice) {
+      totalDice = maneuver.system.roll.fixedDice;
+      flavor += ` [${totalDice} ${totalDice === 1 ? 'die' : 'dice'} only]`;
+    }
     totalDice = Math.max(1, totalDice);
 
     // Unmei: declared before the roll; each point is one automatic success.
@@ -395,10 +485,25 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
     }
 
     const minSuccesses = foresight && checked('foresight') ? averageSuccesses(totalDice, tn) : 0;
-    const extraContent = notes.length
+    let extraContent = notes.length
       ? `<div class="casus-belli-ninja-note">${notes.map((n) => `<p>${n}</p>`).join('')}</div>`
       : '';
-    await rollPool(actor, { dice: totalDice, tn, flavor, minSuccesses, bonusSuccesses, bonusAreTens: beloved, extraContent });
+    // The maneuver's description sits inside the dice box, under the successes.
+    const innerContent = maneuver ? await maneuverCardHtml(actor, maneuver, maneuverNotes) : '';
+
+    // Attacks get a Defend button; defenses compare themselves with the attack they answer.
+    let flags = {};
+    if (gritFor) {
+      flags = gritFlags(gritFor);
+      extraContent = GRIT_OUTCOME_HTML + extraContent;
+    } else if (attack && attackMessage(attack.id)) {
+      flags = defenseFlags(attack.id, maneuver, { actor, ally });
+      extraContent = DEFENSE_OUTCOME_HTML + extraContent;
+    } else if (maneuver && isAttackManeuver(maneuver)) {
+      flags = attackFlags(actor, maneuver, man);
+      extraContent += attackCardHtml(flags);
+    }
+    await rollPool(actor, { dice: totalDice, tn, flavor, minSuccesses, bonusSuccesses, bonusAreTens: beloved, extraContent, innerContent, flags });
   };
 
   new Dialog({
@@ -409,5 +514,8 @@ export async function openRollDialog(actor, { key, value, label, defaultSecond =
       roll: { label: 'Roll', callback: onRoll },
     },
     default: 'roll',
+    render: (html) => {
+      if (maneuver) bindManeuverDialog(html instanceof jQuery ? html : $(html), actor, maneuver);
+    },
   }).render(true);
 }

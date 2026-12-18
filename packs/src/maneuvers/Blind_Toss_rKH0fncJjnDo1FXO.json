@@ -1,0 +1,37 @@
+{
+  "_id": "rKH0fncJjnDo1FXO",
+  "_key": "!items!rKH0fncJjnDo1FXO",
+  "name": "Blind Toss",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Make a throwing ranged attack. Parry or Unarmed Defense may not be used to defend against this maneuver. Upon a success and your opponent becomes Disoriented until the end of their next turn.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Something able to be thrown such as sand in one hand",
+    "tags": [
+      "Secondary",
+      "Ign. Reach",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "ranged",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

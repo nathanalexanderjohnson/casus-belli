@@ -1,0 +1,35 @@
+{
+  "_id": "tHiAqSo8MAZ7MXb5",
+  "_key": "!items!tHiAqSo8MAZ7MXb5",
+  "name": "Break",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>You attempt to break one of their limbs. Upon a success deal damage to the target limb equal to your Strength plus bonus successes, ignoring any armor without the Hard trait. Halve the armor value of any armor with that trait.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "In a grapple restraining one or more limbs",
+    "tags": [
+      "Grapple"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

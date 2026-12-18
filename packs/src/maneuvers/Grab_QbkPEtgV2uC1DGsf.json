@@ -1,0 +1,36 @@
+{
+  "_id": "QbkPEtgV2uC1DGsf",
+  "_key": "!items!QbkPEtgV2uC1DGsf",
+  "name": "Grab",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>On a success initiate a grapple with the target or reinforce the grapple if they are already being grappled by you. If you are being grappled you may alternatively choose to decrease their grapple severity by one.</p>",
+    "tier": "basic",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "You have an unrestrained arm",
+    "tags": [
+      "Unarmed",
+      "Reach -1 Opt."
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "Mdt8dDXtCIP5aAsm",
+  "_key": "!items!Mdt8dDXtCIP5aAsm",
+  "name": "Shield Bind",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Make a Block maneuver. Upon a success your opponent's weapon is trapped by your shield and cannot be used until the end of their next turn. Your likewise may not use your shield till then.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a shield",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "block",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

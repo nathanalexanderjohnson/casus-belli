@@ -1,0 +1,35 @@
+{
+  "_id": "DlzNeBUIk5uXf6hI",
+  "_key": "!items!DlzNeBUIk5uXf6hI",
+  "name": "Short-Guard",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Perform a Parry or Block on a success gain Tempo.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Able to perform a Parry or Block",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "success",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "defense",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

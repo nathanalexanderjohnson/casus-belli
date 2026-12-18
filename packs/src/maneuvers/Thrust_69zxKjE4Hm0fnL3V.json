@@ -1,0 +1,33 @@
+{
+  "_id": "69zxKjE4Hm0fnL3V",
+  "_key": "!items!69zxKjE4Hm0fnL3V",
+  "name": "Thrust",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Stab your weapon at a target using your thrust Difficulty. Upon a successful strike deal damage using the your weapon's stabbing damage stat.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a thrust",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "thrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

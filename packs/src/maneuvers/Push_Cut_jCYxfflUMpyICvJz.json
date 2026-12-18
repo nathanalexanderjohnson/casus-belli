@@ -1,0 +1,33 @@
+{
+  "_id": "jCYxfflUMpyICvJz",
+  "_key": "!items!jCYxfflUMpyICvJz",
+  "name": "Push Cut",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Perform a Thrust maneuver. If you hit perform a Swing maneuver. They may only attempt to avoid this second maneuver with a Void maneuver.</p>",
+    "tier": "legendary",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a sword",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "thrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 5900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

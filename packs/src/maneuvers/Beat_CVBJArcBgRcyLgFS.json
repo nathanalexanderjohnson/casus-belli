@@ -1,0 +1,35 @@
+{
+  "_id": "CVBJArcBgRcyLgFS",
+  "_key": "!items!CVBJArcBgRcyLgFS",
+  "name": "Beat",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Attempt to knock away an object the target is holding. Upon a success you throw the target out of alignment preventing them from using the targeted object (usually a weapon or shield) until the end of your next turn. The item cannot be beat out of alignment again while it is already out of alignment. You may close the distance by one more than the reach you performed this maneuver at after a successful Beat. This maneuver may close the distance on a successful hit even against Polearms.</p>",
+    "tier": "expert",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of being swung",
+    "tags": [
+      "Reach +1 Opt."
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 2800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

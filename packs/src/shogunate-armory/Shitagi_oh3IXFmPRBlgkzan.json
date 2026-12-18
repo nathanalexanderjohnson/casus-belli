@@ -1,0 +1,30 @@
+{
+  "_id": "oh3IXFmPRBlgkzan",
+  "_key": "!items!oh3IXFmPRBlgkzan",
+  "name": "Shitagi",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-leather-stitched.webp",
+  "system": {
+    "description": "<p>Skin layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p>",
+    "weight": 0.5,
+    "equipped": false,
+    "avs": 1,
+    "avp": 2,
+    "avb": 3,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "skin",
+    "setWeight": 2,
+    "traits": "",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": "gPVbuHjihrcsRdk6",
+  "sort": 1500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

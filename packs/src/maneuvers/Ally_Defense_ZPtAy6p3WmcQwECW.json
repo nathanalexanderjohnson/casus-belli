@@ -1,0 +1,35 @@
+{
+  "_id": "ZPtAy6p3WmcQwECW",
+  "_key": "!items!ZPtAy6p3WmcQwECW",
+  "name": "Ally Defense",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>You may defend an ally with a defensive maneuver as if you were defending yourself. Follow all regular rules and costs for that maneuver in addition to the cost for this one. Should the attack land you are instead struck as you've interposed yourself between the attacker and your ally. You cannot use a Void or evasion type maneuver as part of the defense triggered by this maneuver.</p>",
+    "tier": "intermediate",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "A willing ally who is in your reach",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 2400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

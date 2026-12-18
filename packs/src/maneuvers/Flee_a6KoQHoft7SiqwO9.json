@@ -1,0 +1,33 @@
+{
+  "_id": "a6KoQHoft7SiqwO9",
+  "_key": "!items!a6KoQHoft7SiqwO9",
+  "name": "Flee",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Attempt a Void maneuver against a Void maneuver chosen by all other combatants in the bout that are in melee reach and can threaten you. If even one of them rolls above you then you fail to escape. Otherwise exit the bout.</p><p>If you are attempting to rush past an opponent rather than simply fleeing away from them they may instead choose to defend with any other appropriate defensive maneuver - should they elect to perform a Parry a failure will result in you suffering a hit as if you were attacking while unarmed.</p>",
+    "tier": "basic",
+    "stamina": 1,
+    "staminaVariable": true,
+    "requirements": "Must be capable of movement",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

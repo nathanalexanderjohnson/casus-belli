@@ -1,0 +1,38 @@
+{
+  "_id": "Bgv8fozxd1xFhtnM",
+  "_key": "!items!Bgv8fozxd1xFhtnM",
+  "name": "Yari",
+  "type": "weapon",
+  "img": "icons/weapons/polearms/spear-flared-gray.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Haft-Strike</strong>: Enables Half-Strike maneuvers</li></ul>",
+    "category": "polearm",
+    "weaponType": "Polearm",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 3,
+    "cost": "",
+    "traits": "Two-Handed, Haft-Strike",
+    "weaponLength": "extremelyLong",
+    "swingTn": 7,
+    "thrustTn": 6,
+    "defense": 7,
+    "swingDamage": "2b",
+    "thrustDamage": "4p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "MKQtE463pOXHAY8s",
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,36 @@
+{
+  "_id": "QFEk5vk5DIFTFFdZ",
+  "_key": "!items!QFEk5vk5DIFTFFdZ",
+  "name": "Grit",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Make an Endurance + Combatant Rank roll and subtract one point of damage from the incoming attack for each success.</p>",
+    "tier": "intermediate",
+    "stamina": 4,
+    "staminaVariable": false,
+    "requirements": "You are about to suffer a wound from a melee attack without being surprised",
+    "tags": [
+      "Instant",
+      "Repeatable"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "end",
+      "secondary": "combatantRank",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 2500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

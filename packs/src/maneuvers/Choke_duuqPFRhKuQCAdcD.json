@@ -1,0 +1,35 @@
+{
+  "_id": "duuqPFRhKuQCAdcD",
+  "_key": "!items!duuqPFRhKuQCAdcD",
+  "name": "Choke",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Upon a success the target must make a Strength + Will test against your attack's total sucesses (not bonus successes). On a failure the target passes out unless they spend 1 Luck to remain awake. Certain creatures with unique biology may be immune to being choked and magical defenses may render choking impossible.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "In a grapple with a fully restrained target",
+    "tags": [
+      "Grapple"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

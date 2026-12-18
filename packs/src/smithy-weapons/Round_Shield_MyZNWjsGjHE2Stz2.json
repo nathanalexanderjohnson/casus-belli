@@ -1,0 +1,38 @@
+{
+  "_id": "MyZNWjsGjHE2Stz2",
+  "_key": "!items!MyZNWjsGjHE2Stz2",
+  "name": "Round Shield",
+  "type": "weapon",
+  "img": "icons/equipment/shield/buckler-wooden-boss-steel.webp",
+  "system": {
+    "description": "",
+    "category": "shield",
+    "weaponType": "Shield",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "5",
+    "traits": "",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": null,
+    "range": null,
+    "blockTn": 6,
+    "bashTn": 6,
+    "av": 2,
+    "hardness": 6,
+    "size": "Medium",
+    "damage": "2b"
+  },
+  "effects": [],
+  "folder": "Y92NBfIu8bts4tbu",
+  "sort": 3900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

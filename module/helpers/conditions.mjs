@@ -117,7 +117,10 @@ async function createCondition(actor, id, { overlay = false, name, flags } = {})
   if (name) updates.name = name;
   if (flags) updates[`flags.${SCOPE}`] = { ...effect.flags?.[SCOPE], ...flags };
   effect.updateSource(updates);
-  return ActiveEffect.create(effect.toObject(), { parent: actor, keepId: true });
+  const created = await ActiveEffect.create(effect.toObject(), { parent: actor, keepId: true });
+  // Prone: "If you are knocked prone while holding Tempo, you lose it."
+  if (id === 'prone' && actor.system?.tempo === true) await actor.update({ 'system.tempo': false });
+  return created;
 }
 
 /**
@@ -297,8 +300,9 @@ function isPhysical(keys) {
 }
 
 /** Whether a situational penalty's checkbox starts ticked for this roll. */
-function situationalDefault(situational, keys) {
+function situationalDefault(situational, keys, { defense = false } = {}) {
   const def = situational.default;
+  if (def === 'defense') return defense;
   if (def === 'physical') return isPhysical(keys);
   if (Array.isArray(def)) return keys.some((k) => def.includes(k));
   return Boolean(def);
@@ -317,7 +321,7 @@ export function activeConditions(actor) {
  * @param {string[]} keys  The roll's attribute/skill keys known when the dialog opens
  * @returns {string} HTML (empty when the actor has no conditions)
  */
-export function conditionRollHtml(actor, keys) {
+export function conditionRollHtml(actor, keys, { defense = false } = {}) {
   const active = activeConditions(actor);
   if (!active.length) return '';
   const config = conditions();
@@ -331,7 +335,7 @@ export function conditionRollHtml(actor, keys) {
         : `<p class="hint">${name}: −${c.penalty} ${c.penalty === 1 ? 'die' : 'dice'} to all rolls.</p>`);
     }
     if (c.situational) {
-      const checked = situationalDefault(c.situational, keys) ? 'checked' : '';
+      const checked = situationalDefault(c.situational, keys, { defense }) ? 'checked' : '';
       rows.push(`<div class="form-group"><label><input type="checkbox" name="condition-${id}" ${checked}/> ${name}: ${c.situational.label} (−${c.situational.dice})</label></div>`);
     }
     if (c.autoFail) {

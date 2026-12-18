@@ -1,0 +1,25 @@
+{
+  "_id": "7gAgCgGDlPMk8hu3",
+  "_key": "!items!7gAgCgGDlPMk8hu3",
+  "name": "Iberian Gecko",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "<ul><li><strong>Uncommon</strong>: Cannot be purchased at a normal market. Only able to be found at large cities or country capitals.</li></ul>",
+    "avs": 5,
+    "avp": 4,
+    "avb": 4,
+    "speed": 12,
+    "mettle": "Major",
+    "toughness": 10,
+    "traits": "Uncommon",
+    "cost": "-"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

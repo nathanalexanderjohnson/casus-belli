@@ -1,0 +1,25 @@
+{
+  "_id": "9UsqhZMKroYVVg1x",
+  "_key": "!items!9UsqhZMKroYVVg1x",
+  "name": "Fleetwind Gecko",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "",
+    "avs": 6,
+    "avp": 5,
+    "avb": 4,
+    "speed": 10,
+    "mettle": "Major",
+    "toughness": 10,
+    "traits": "",
+    "cost": "500"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

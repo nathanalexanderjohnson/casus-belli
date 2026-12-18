@@ -1,0 +1,33 @@
+{
+  "_id": "m7JNqD4U0nJjQAxA",
+  "_key": "!items!m7JNqD4U0nJjQAxA",
+  "name": "Cleave",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Choose two opponents and roll a Swing maneuver against each of them.</p>",
+    "tier": "master",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of being swung while fighting more than one opponent",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 4600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

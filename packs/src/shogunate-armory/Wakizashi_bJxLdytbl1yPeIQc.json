@@ -1,0 +1,38 @@
+{
+  "_id": "bJxLdytbl1yPeIQc",
+  "_key": "!items!bJxLdytbl1yPeIQc",
+  "name": "Wakizashi",
+  "type": "weapon",
+  "img": "icons/weapons/swords/scimitar-guard.webp",
+  "system": {
+    "description": "<ul><li><strong>Concealable</strong>: May be concealed without requiring a roll to hide the weapon from casual observation</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "",
+    "traits": "Concealable",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 7,
+    "defense": 6,
+    "swingDamage": "3s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "e8jlz1NG5TH4bXqy",
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

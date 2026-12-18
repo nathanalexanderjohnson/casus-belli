@@ -1,0 +1,35 @@
+{
+  "_id": "ea4F6cBM01CTwG2t",
+  "_key": "!items!ea4F6cBM01CTwG2t",
+  "name": "Resist",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>You may end one or decrease of the following conditions that meet the requirements of this maneuver: Off-Balance, Shaken, Disoriented or Vulnerable. Or decrease a valid Frightened or Dazed condition by one level.</p>",
+    "tier": "legendary",
+    "stamina": 3,
+    "staminaVariable": false,
+    "requirements": "You are suffering from at least one of the listed conditions that has a duration of one turn or less",
+    "tags": [
+      "Instant"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

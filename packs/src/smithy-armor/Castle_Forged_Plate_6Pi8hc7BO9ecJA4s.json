@@ -1,0 +1,30 @@
+{
+  "_id": "6Pi8hc7BO9ecJA4s",
+  "_key": "!items!6Pi8hc7BO9ecJA4s",
+  "name": "Castle-Forged Plate",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-steel.webp",
+  "system": {
+    "description": "<p>Outer layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Hard</strong>: Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.</li><li><strong>Rare</strong>: Cannot be purchased without a special contact who can provide this good.</li></ul>",
+    "weight": 3,
+    "equipped": false,
+    "avs": 9,
+    "avp": 9,
+    "avb": 8,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "outer",
+    "setWeight": 12,
+    "traits": "Hard, Rare",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

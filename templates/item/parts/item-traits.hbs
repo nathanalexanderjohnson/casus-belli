@@ -1,0 +1,14 @@
+{{!-- Traits field with the rules text of each recognised trait (weapons, armor, mounts). --}}
+<div class='equipment-traits'>
+  <div class='resource'>
+    <label class='resource-label'>Traits</label>
+    <input type='text' name='system.traits' value='{{system.traits}}' placeholder='e.g. Two-Handed, Heavy, AP 2' />
+  </div>
+  {{#if traitGlossary.length}}
+  <ul class='equipment-trait-list'>
+    {{#each traitGlossary}}
+    <li><strong>{{this.name}}</strong>{{#if this.description}}: {{this.description}}{{/if}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</div>

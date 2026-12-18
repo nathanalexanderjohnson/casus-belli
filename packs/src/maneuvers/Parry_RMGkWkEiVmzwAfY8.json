@@ -1,0 +1,35 @@
+{
+  "_id": "RMGkWkEiVmzwAfY8",
+  "_key": "!items!RMGkWkEiVmzwAfY8",
+  "name": "Parry",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Attempt to parry an incoming attack. You cannot parry ranged attacks under normal circumstances. If you parry an unarmed attack successfully you may deal damage to the target's limb as if you had executed a slash on that limb.</p>",
+    "tier": "intermediate",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a parry",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "defense",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 2300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

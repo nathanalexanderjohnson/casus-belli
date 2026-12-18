@@ -1,0 +1,38 @@
+{
+  "_id": "rYEP9aFeaE7IhZqE",
+  "_key": "!items!rYEP9aFeaE7IhZqE",
+  "name": "Lucerne Hammer",
+  "type": "weapon",
+  "img": "icons/weapons/polearms/halberd-hooked-engraved-steel.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Club (Swing)</strong>: This grants the Weapon Specialization effect of the listed weapon group in addition to the weapon&#39;s normal specialization benefit on a Swing or Thrust type attack. For example Club (Swing) means that the weapon applies the Club specialization effect on a successful Swing type maneuver.</li><li><strong>Precise</strong>: Allows Thrusts from this weapon to benefit from the dagger specialization</li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li></ul>",
+    "category": "polearm",
+    "weaponType": "Polearm",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 6,
+    "cost": "100",
+    "traits": "Two-Handed, Club (Swing), Precise, Heavy",
+    "weaponLength": "long",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 8,
+    "swingDamage": "5b",
+    "thrustDamage": "4p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "t3wBHasczjCdI0iv",
+  "sort": 1400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

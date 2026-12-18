@@ -1,0 +1,38 @@
+{
+  "_id": "o1cB7EnypAGfbB8O",
+  "_key": "!items!o1cB7EnypAGfbB8O",
+  "name": "Longsword",
+  "type": "weapon",
+  "img": "icons/weapons/swords/greatsword-crossguard-steel.webp",
+  "system": {
+    "description": "<ul><li><strong>Variable Grip 1</strong>: May be wielding in two hands to increase its damage by the amount listed</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 3,
+    "cost": "100",
+    "traits": "Variable Grip 1",
+    "weaponLength": "long",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 6,
+    "swingDamage": "3s",
+    "thrustDamage": "2p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

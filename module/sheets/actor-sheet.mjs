@@ -4,6 +4,7 @@ import {
 } from '../helpers/effects.mjs';
 import { formatRollContent, openRollDialog } from '../helpers/rolls.mjs';
 import { endScene, rest } from '../helpers/scene-rest.mjs';
+import { useManeuver } from '../helpers/maneuvers.mjs';
 import {
   bloodlineLabel,
   canDrawFromBeast,
@@ -535,6 +536,8 @@ export class CasusBelliActorSheet extends ActorSheet {
     const wounds = [];
     const armors = [];
     const gadgets = [];
+    const weapons = [];
+    const mounts = [];
     // Iterate through items, allocating to containers
     for (let i of context.items) {
       i.img = i.img || Item.DEFAULT_ICON;
@@ -542,12 +545,26 @@ export class CasusBelliActorSheet extends ActorSheet {
       if (i.type === 'item') {
         gear.push(i);
       }
+      // Weapons and shields: stat summary and whether they have a length (melee).
+      else if (i.type === 'weapon') {
+        const system = this.actor.items.get(i._id)?.system;
+        i.summary = system?.summary ?? '';
+        i.isMelee = system?.isMelee ?? true;
+        weapons.push(i);
+      }
+      else if (i.type === 'mount') {
+        mounts.push(i);
+      }
       // Append to features.
       else if (i.type === 'feature') {
         features.push(i);
       }
-      // Append to maneuvers.
+      // Append to maneuvers (with their Stamina label, tier, and whether a Limited use is spent).
       else if (i.type === 'maneuver') {
+        const system = this.actor.items.get(i._id)?.system;
+        i.staminaLabel = system?.staminaLabel ?? '';
+        i.tierLabel = CONFIG.CASUSBELLI.maneuverTiers[i.system.tier] ?? '';
+        i.usedUp = Boolean(system?.limited && system.used);
         maneuvers.push(i);
       }
       // Append to wounds.
@@ -649,7 +666,13 @@ export class CasusBelliActorSheet extends ActorSheet {
 
     // Assign and return
     context.gear = gear;
+    context.weapons = weapons;
+    context.mounts = mounts;
     context.features = features;
+    // Maneuvers by tier (Basic first), then by name.
+    const tierOrder = Object.keys(CONFIG.CASUSBELLI.maneuverTiers);
+    const tierIndex = (m) => (tierOrder.indexOf(m.system.tier) + tierOrder.length + 1) % (tierOrder.length + 1);
+    maneuvers.sort((a, b) => tierIndex(a) - tierIndex(b) || a.name.localeCompare(b.name));
     context.maneuvers = maneuvers;
     context.wounds = wounds;
     context.boons = boons;
@@ -687,6 +710,20 @@ export class CasusBelliActorSheet extends ActorSheet {
     // Add Inventory Item
     html.on('click', '.item-create', this._onItemCreate.bind(this));
 
+    // Use a maneuver: pays its costs and opens its roll (or posts it to chat).
+    html.on('click', '.maneuver-use', (ev) => {
+      ev.preventDefault();
+      const li = $(ev.currentTarget).parents('.item');
+      const item = this.actor.items.get(li.data('itemId'));
+      if (item) useManeuver(this.actor, item);
+    });
+
+    // Gain or lose Tempo.
+    html.on('click', '.toggle-tempo', (ev) => {
+      ev.preventDefault();
+      this.actor.update({ 'system.tempo': !this.actor.system.tempo });
+    });
+
     // Toggle wound bleeding (only meaningful when not treated)
     html.on('click', '.wound-toggle-bleeding', (ev) => {
       const li = $(ev.currentTarget).parents('.item');
@@ -717,6 +754,14 @@ export class CasusBelliActorSheet extends ActorSheet {
       const li = $(ev.currentTarget).parents('.item');
       const item = this.actor.items.get(li.data('itemId'));
       item.update({ 'system.equipped': !item.system.equipped });
+    });
+
+    // Weapon length (blank = not a weapon); equipped weapons give the actor's reach in bouts.
+    html.on('change', '.item-weapon-length-select', (ev) => {
+      ev.stopPropagation();
+      const li = $(ev.currentTarget).parents('.item');
+      const item = this.actor.items.get(li.data('itemId'));
+      item?.update({ 'system.weaponLength': ev.currentTarget.value });
     });
 
     // Toggle individual armor location

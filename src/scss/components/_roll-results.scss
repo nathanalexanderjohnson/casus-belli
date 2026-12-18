@@ -139,3 +139,249 @@
     }
   }
 }
+
+/* A maneuver's description: inside a roll's dice box, or on its own card (maneuvers without a roll). */
+.casus-belli-maneuver-card {
+  font-family: $font-primary;
+  color: $c-text;
+  font-size: 12px;
+  line-height: 1.4;
+
+  p {
+    margin: 4px 0;
+  }
+
+  .maneuver-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin: 0 0 6px;
+
+    .tag {
+      padding: 1px 6px;
+      border: 1px solid $c-secondary;
+      border-radius: 3px;
+      background: rgba($c-secondary, 0.08);
+      color: $c-secondary;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+  }
+
+  em {
+    color: $c-primary;
+  }
+
+  .casus-belli-ninja-note {
+    margin-top: 6px;
+    padding: 6px 0 0;
+    border: none;
+    border-top: 1px solid rgba($c-secondary, 0.3);
+    background: none;
+    color: $c-primary;
+    font-style: italic;
+
+    p {
+      margin: 2px 0;
+    }
+  }
+}
+
+.casus-belli-roll-result .casus-belli-maneuver-card {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba($c-secondary, 0.3);
+}
+
+// A maneuver with no roll posts its description alone: give it the dice box's look.
+.message-content > .casus-belli-maneuver-card {
+  background: $c-background;
+  border: $border-groove;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-top: 6px;
+}
+
+/* Damage cards and the damage dialog's preview. */
+.casus-belli-damage,
+.cb-damage-preview {
+  .damage-parts {
+    margin: 0 0 4px;
+    padding-left: 18px;
+  }
+
+  p {
+    margin: 2px 0;
+  }
+
+  .damage-verdict {
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: rgba(190, 50, 50, 0.18);
+    border: 1px solid rgba(190, 50, 50, 0.6);
+    text-align: center;
+  }
+}
+
+// The damage card: the damage in a box like the dice, the hit location below.
+.casus-belli-roll-result.casus-belli-damage {
+  text-align: center;
+
+  .damage-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    padding: 6px 12px 4px;
+    margin-bottom: 6px;
+    border: 1px solid $c-secondary;
+    border-radius: 4px;
+    background: rgba($c-secondary, 0.08);
+    cursor: help;
+
+    .damage-amount {
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1;
+      color: $c-secondary;
+    }
+
+    .damage-type {
+      margin-top: 2px;
+      font-size: 10px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: $c-primary;
+    }
+  }
+
+  .damage-grit-note {
+    margin: -2px 0 6px;
+    font-size: 11px;
+    font-style: italic;
+    color: $c-primary;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .damage-location {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .location-name {
+      font-size: 16px;
+      color: $c-primary;
+    }
+
+    .damage-wound {
+      font-size: 12px;
+      font-weight: normal;
+      color: $c-text;
+
+      // Major and worse in bold; Critical, Lethal and Bleeding also in red.
+      .wound-major,
+      .wound-critical,
+      .wound-lethal,
+      .wound-bleeding {
+        font-weight: bold;
+      }
+
+      .wound-critical,
+      .wound-lethal,
+      .wound-bleeding {
+        color: #c00000;
+      }
+    }
+  }
+
+  .cb-grit {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+// The damage's working out, shown when hovering the number.
+.cb-damage-tooltip {
+  text-align: left;
+
+  .damage-parts {
+    margin: 0 0 4px;
+    padding-left: 16px;
+  }
+
+  p {
+    margin: 2px 0;
+  }
+}
+
+.damage-after-grit,
+.grit-result {
+  margin: 4px 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Warnings at the top of a dialog (they also pop up as notifications). */
+.cb-dialog-warning {
+  margin: 0 0 6px;
+  color: #c00000;
+  font-weight: bold;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cb-defense-outcome .cb-deal-damage {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* Attacks and defenses: the Defend button and a defense's outcome. */
+.casus-belli-attack {
+  margin-top: 6px;
+  text-align: center;
+
+  .hint {
+    margin: 0 0 4px;
+    font-size: 0.85em;
+    opacity: 0.8;
+  }
+
+  .cb-defense-buttons {
+    display: flex;
+    gap: 4px;
+
+    button {
+      flex: 1;
+    }
+  }
+}
+
+.cb-defense-outcome {
+  .defense-result {
+    margin: 4px 0;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-weight: bold;
+    text-align: center;
+
+    &.success {
+      background: rgba(60, 160, 80, 0.18);
+      border: 1px solid rgba(60, 160, 80, 0.6);
+    }
+
+    &.failure {
+      background: rgba(190, 50, 50, 0.18);
+      border: 1px solid rgba(190, 50, 50, 0.6);
+    }
+  }
+}

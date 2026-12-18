@@ -1,0 +1,38 @@
+{
+  "_id": "CsNBB25CQT7rzmeh",
+  "_key": "!items!CsNBB25CQT7rzmeh",
+  "name": "Bearded Axe",
+  "type": "weapon",
+  "img": "icons/weapons/axes/axe-broad-hooked.webp",
+  "system": {
+    "description": "",
+    "category": "axe",
+    "weaponType": "Axe",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 3,
+    "cost": "15",
+    "traits": "",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 8,
+    "defense": 7,
+    "swingDamage": "5s",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "3ZAZvdYYGV1PQTaR",
+  "sort": 2200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

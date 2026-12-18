@@ -1,0 +1,38 @@
+{
+  "_id": "P8oOgdJszsoJ5Khe",
+  "_key": "!items!P8oOgdJszsoJ5Khe",
+  "name": "Rondel Dagger",
+  "type": "weapon",
+  "img": "icons/weapons/daggers/dagger-black.webp",
+  "system": {
+    "description": "<ul><li><strong>Concealable</strong>: May be concealed without requiring a roll to hide the weapon from casual observation</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "5",
+    "traits": "Concealable",
+    "weaponLength": "short",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 7,
+    "swingDamage": "2s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

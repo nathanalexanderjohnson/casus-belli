@@ -1,0 +1,38 @@
+{
+  "_id": "UX3s4ehGjh4dHsqc",
+  "_key": "!items!UX3s4ehGjh4dHsqc",
+  "name": "Flatbow",
+  "type": "weapon",
+  "img": "icons/weapons/crossbows/crossbow-simple-brown.webp",
+  "system": {
+    "description": "<ul><li><strong>Reload 1</strong>: Must spend X actions reloading this weapon</li><li><strong>AP 2</strong>: Subtract X from the target&#39;s armor when calculating damage against Hard armor</li></ul>",
+    "category": "ranged",
+    "weaponType": "Flatbow",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": "50",
+    "traits": "Reload 1, AP 2",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 10,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "7p"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

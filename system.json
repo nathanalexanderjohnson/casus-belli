@@ -182,6 +182,78 @@
         "TRUSTED": "NONE",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "smithy-weapons",
+      "label": "Weapons",
+      "path": "packs/smithy-weapons",
+      "type": "Item",
+      "system": "casus-belli",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "smithy-armor",
+      "label": "Armor",
+      "path": "packs/smithy-armor",
+      "type": "Item",
+      "system": "casus-belli",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "smithy-mounts",
+      "label": "Mounts",
+      "path": "packs/smithy-mounts",
+      "type": "Item",
+      "system": "casus-belli",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "smithy-sorcerous-items",
+      "label": "Sorcerous Items",
+      "path": "packs/smithy-sorcerous-items",
+      "type": "Item",
+      "system": "casus-belli",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "shogunate-armory",
+      "label": "Shogunate Armory",
+      "path": "packs/shogunate-armory",
+      "type": "Item",
+      "system": "casus-belli",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "maneuvers",
+      "label": "Maneuvers",
+      "path": "packs/maneuvers",
+      "type": "Item",
+      "system": "casus-belli",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -216,6 +288,26 @@
         "samurai-martial-spirits",
         "samurai-kenjutsu",
         "samurai-warriors-presence"
+      ]
+    },
+    {
+      "name": "Equipment",
+      "sorting": "m",
+      "color": "#4a5a6a",
+      "packs": [
+        "smithy-weapons",
+        "smithy-armor",
+        "smithy-mounts",
+        "smithy-sorcerous-items",
+        "shogunate-armory"
+      ]
+    },
+    {
+      "name": "Combat",
+      "sorting": "m",
+      "color": "#6b2d2d",
+      "packs": [
+        "maneuvers"
       ]
     }
   ],

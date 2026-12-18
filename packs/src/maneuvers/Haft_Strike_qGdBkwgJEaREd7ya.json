@@ -1,0 +1,35 @@
+{
+  "_id": "qGdBkwgJEaREd7ya",
+  "_key": "!items!qGdBkwgJEaREd7ya",
+  "name": "Haft-Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Make a Swing attack dealing 1b blunt damage instead of the normal Swing damage. May be done even when a weapon is displaced by a Beat maneuver</p>",
+    "tier": "intermediate",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon in a Two-Handed grip that has the Haft-Strike trait",
+    "tags": [
+      "Reach -1"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 1800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

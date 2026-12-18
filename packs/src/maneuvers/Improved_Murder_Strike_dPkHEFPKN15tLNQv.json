@@ -1,0 +1,35 @@
+{
+  "_id": "dPkHEFPKN15tLNQv",
+  "_key": "!items!dPkHEFPKN15tLNQv",
+  "name": "Improved Murder Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Perform a Murder-Strike and increase the damage dealt by two.</p>",
+    "tier": "master",
+    "stamina": 3,
+    "staminaVariable": false,
+    "requirements": "Wielding a sword with a pomel and have learned Murder-Strike",
+    "tags": [
+      "Reach -1"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 4700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

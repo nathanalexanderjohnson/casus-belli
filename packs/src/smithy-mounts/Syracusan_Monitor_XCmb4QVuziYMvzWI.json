@@ -1,0 +1,25 @@
+{
+  "_id": "XCmb4QVuziYMvzWI",
+  "_key": "!items!XCmb4QVuziYMvzWI",
+  "name": "Syracusan Monitor",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "<ul><li><strong>Uncommon</strong>: Cannot be purchased at a normal market. Only able to be found at large cities or country capitals.</li></ul>",
+    "avs": 10,
+    "avp": 9,
+    "avb": 9,
+    "speed": 8,
+    "mettle": "Critical",
+    "toughness": 16,
+    "traits": "Uncommon",
+    "cost": "2000"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

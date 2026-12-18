@@ -1,0 +1,38 @@
+{
+  "_id": "gWgrCFtg6veudcmC",
+  "_key": "!items!gWgrCFtg6veudcmC",
+  "name": "Otsuchi",
+  "type": "weapon",
+  "img": "icons/weapons/hammers/hammer-mallet-wood-banded.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li><li><strong>AP 2</strong>: Subtract X from the target&#39;s armor when calculating damage against Hard armor</li></ul>",
+    "category": "maul",
+    "weaponType": "Maul",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 5,
+    "cost": "",
+    "traits": "Two-Handed, Heavy, AP 2",
+    "weaponLength": "long",
+    "swingTn": 6,
+    "thrustTn": 8,
+    "defense": 8,
+    "swingDamage": "5b",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "x0DXPKPVauVHlKBr",
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

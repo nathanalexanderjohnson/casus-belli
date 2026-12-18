@@ -1,0 +1,38 @@
+{
+  "_id": "xZIG2fyA9ZwU4qx2",
+  "_key": "!items!xZIG2fyA9ZwU4qx2",
+  "name": "Hunting Bow",
+  "type": "weapon",
+  "img": "icons/weapons/bows/shortbow-leather.webp",
+  "system": {
+    "description": "",
+    "category": "ranged",
+    "weaponType": "Bow",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "5",
+    "traits": "",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 12,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "6p"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

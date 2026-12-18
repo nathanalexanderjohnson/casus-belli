@@ -1,0 +1,36 @@
+{
+  "_id": "rBta8c7HORzexDON",
+  "_key": "!items!rBta8c7HORzexDON",
+  "name": "Spot Weakness",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Make a Wits + Awareness roll against your opponent's Wits + Combatant Rank. On a success your opponent becomes Vulnerable 1, for each two bonus successes you score increase their Vulnerable level by one, up to a maximum of Vulnerable 3.</p>",
+    "tier": "master",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "You must be able to see your target",
+    "tags": [
+      "Secondary",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "awareness",
+      "secondary": "wit",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 4900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "LhWl4UhZcMMMAgtK",
+  "_key": "!items!LhWl4UhZcMMMAgtK",
+  "name": "Arming Sword",
+  "type": "weapon",
+  "img": "icons/weapons/swords/shortsword-guard.webp",
+  "system": {
+    "description": "",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "50",
+    "traits": "",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 6,
+    "swingDamage": "3s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -70,20 +70,94 @@ CASUSBELLI.skills = {
  * @type {string[]}
  */
 CASUSBELLI.maneuverTags = [
-  'Attack',
-  'Area',
-  'Defensive',
-  'Disarm',
+  'Defense',
   'Grapple',
-  'Melee',
-  'Movement',
-  'Offensive',
-  'Ranged',
-  'Reaction',
-  'Social',
-  'Support',
-  'Utility',
+  'Ign. Reach',
+  'Instant',
+  'Limited',
+  'Reach +1',
+  'Reach +1 Opt.',
+  'Reach -1',
+  'Reach -1 Opt.',
+  'Repeatable',
+  'Secondary',
+  'Tempo',
+  'Unarmed',
+  'Void',
 ];
+
+/** Rules text of the maneuver tags (Maneuvers v2 key). "Reach X" covers every Reach tag. */
+CASUSBELLI.maneuverTagRules = {
+  'Defense': 'May be performed in reaction to an attack',
+  'Grapple': 'May only be performed if you in a dominant position in a Grapple. All Grapple maneuvers are performed at Grapple reach regardless of normal reach.',
+  'Ign. Reach': 'Ignore any reach penalties',
+  'Instant': 'May be used out of normal turn sequence as described by the maneuver',
+  'Reach X': 'Increase or decrease the reach of your weapon by X for this maneuver. If Opt. is included at the end the reach change is optional. On a success you may either close to your normal reach or the new reach.',
+  'Secondary': 'May be performed as a secondary action',
+  'Void': "Counts as a Void maneuver even if doesn't include Void in the name",
+  'Tempo': 'You must have Tempo to execute this maneuver. After completing it the Tempo is spent.',
+  'Limited': 'You may only use this Maneuver once per scene.',
+  'Repeatable': 'May be used multiple times per round against additional triggers of the effect.',
+};
+
+/** Maneuver tiers, in order. */
+CASUSBELLI.maneuverTiers = {
+  basic: 'Basic',
+  intermediate: 'Intermediate',
+  expert: 'Expert',
+  master: 'Master',
+  legendary: 'Legendary',
+};
+
+/** Where a maneuver's roll takes its TN from: a stat of the weapon used. */
+CASUSBELLI.maneuverTnSources = {
+  '': 'Default TN',
+  swing: 'Weapon Swing TN',
+  thrust: 'Weapon Thrust TN',
+  swingOrThrust: 'Swing or Thrust TN (chosen)',
+  defense: 'Weapon Defense (shield: Block TN)',
+  block: 'Shield Block TN',
+  bash: 'Shield Shieldbash TN',
+  shoot: 'Weapon Shoot TN',
+};
+
+/** "As if you had spent Tempo": how a maneuver grants the Tempo dice. */
+CASUSBELLI.maneuverTempoDice = {
+  '': 'No',
+  always: 'Always',
+  conditional: 'When its condition is met (asked)',
+};
+
+/** When a maneuver grants Tempo. */
+CASUSBELLI.maneuverGrantsTempo = {
+  '': 'No',
+  use: 'When used',
+  success: 'On a success',
+};
+
+/** Dice added by spending Tempo on a roll (or by a maneuver that counts as spending it). */
+CASUSBELLI.tempoDice = 2;
+
+// Maneuvers usable once per combat round with each weapon (a warning, not a block).
+CASUSBELLI.oncePerRoundManeuvers = ['Parry'];
+
+// Maneuvers that need an equipped shield (a warning, not a block).
+// Defensive maneuvers without the Defense tag (offered by an attack's Defend button).
+CASUSBELLI.extraDefenseManeuvers = ['Desperate Parry'];
+
+// Maneuvers rolled with these skills are attacks (their card gets a Defend button), unless defensive.
+CASUSBELLI.attackSkills = ['melee', 'unarmed', 'ranged'];
+
+// The maneuver whose cost the Ally Defense button adds (when the defender knows it).
+CASUSBELLI.allyDefenseManeuver = 'Ally Defense';
+
+// Maneuvers that change an attack's damage: weapon replaces the Weapon Damage, bonus adds to it.
+CASUSBELLI.maneuverDamage = {
+  'Kick': { weapon: '1b' },
+  'Power Strike': { bonus: 2 },
+};
+
+CASUSBELLI.shieldManeuvers = ['Block', 'Shield Bind', 'Shield Bash'];
 
 /**
  * Skills grouped by category for display on the character sheet.
@@ -368,7 +442,7 @@ CASUSBELLI.conditions = {
     img: 'icons/svg/leg.svg',
     next: 'prone',
     expiry: 'inflicter',
-    situational: { dice: 2, label: 'Defensive maneuver, defensive Agility test, or keeping your footing', default: false },
+    situational: { dice: 2, label: 'Defensive maneuver, defensive Agility test, or keeping your footing', default: 'defense' },
     description: '<p>Your footing is unstable and is difficult to defend yourself or dodge incoming attacks. Remove two dice from all defensive maneuvers, defensive Agility tests or any test made to maintain your footing. If you suffer the Off-Balance condition again before recovering you are knocked Prone.</p>',
   },
   prone: {
@@ -457,3 +531,71 @@ CASUSBELLI.conditions = {
 
 /** Skills that count as physical actions (alongside the physical attributes) for Impeded. */
 CASUSBELLI.physicalSkills = ['athletics', 'unarmed', 'melee', 'ranged', 'stealth', 'riding'];
+
+/**
+ * Weapon lengths, shortest to longest. In a bout the fighter with the longer equipped weapon (reach
+ * advantage) acts first; a bout's Combat Length uses the same steps.
+ */
+CASUSBELLI.weaponLengths = {
+  short: 'Short',
+  medium: 'Medium',
+  long: 'Long',
+  veryLong: 'Very Long',
+  extremelyLong: 'Extremely Long',
+};
+
+/** Weapon categories (Castle Smithy). Melee weapons have Swing/Thrust; ranged and shields their own stats. */
+CASUSBELLI.weaponCategories = {
+  blade: 'Blade',
+  dagger: 'Dagger',
+  polearm: 'Polearm',
+  axe: 'Axe',
+  maul: 'Maul',
+  specialty: 'Specialty',
+  ranged: 'Ranged',
+  shield: 'Shield',
+};
+
+/** Armor layers. */
+CASUSBELLI.armorLayers = {
+  '': '—',
+  skin: 'Skin',
+  middle: 'Middle',
+  outer: 'Outer',
+  middleOuter: 'Middle & Outer',
+};
+
+/**
+ * Equipment trait glossary (Castle Smithy). Keys are the trait names as written on items; a trait
+ * with a value ("AP 2", "Reload 1", "Club (Swing)") is looked up under its generic name.
+ */
+CASUSBELLI.equipmentTraits = {
+  'Concealable': 'May be concealed without requiring a roll to hide the weapon from casual observation',
+  'Parry Assist': 'Can be used to parry with another weapon. If so increase the parry by one dice and neither weapon may parry till the start of your next turn. Cannot be used against an attack by a weapon with the Heavy trait.',
+  'Heavy': 'Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.',
+  'AP X': "Subtract X from the target's armor when calculating damage against Hard armor",
+  'Haft-Strike': 'Enables Half-Strike maneuvers',
+  'Variable Grip X': 'May be wielding in two hands to increase its damage by the amount listed',
+  'Flail': 'Blocks and Parries are reduced by two dice against swings from this weapon.',
+  'Reload X': 'Must spend X actions reloading this weapon',
+  'Anti-Projectile X': 'Reduce the Block TN by X against arrows',
+  'Formation Fighting': 'Reduce the Block TN by one when fighting in formation',
+  'Emplacable': 'Able to be planted in the ground and hid behind granting you its AV when being fired at by ranged attacks in the direction it is protecting.',
+  'Lance': 'Decrease the Thrust Difficulty of the weapon by one and add AP 3 to its attack when done on your first maneuver as part of a mounted charge. After a successful hit roll a 1d10 basic test. On a failure the lance breaks.',
+  'Whirling Death': 'You can parry up to two additional times per turn with this weapon at the cost of one Stamina for each additional parry. You may use the Beat maneuver on a number of targets equal to the number you may strike with the Cleave maneuver.',
+  'Thin-Blade': 'Allows the weapon to gain the benefits of the dagger specialization.',
+  'Throwing': 'Able to be thrown without a penalty',
+  'Precise': 'Allows Thrusts from this weapon to benefit from the dagger specialization',
+  'Brutal': 'Add your full Strength to the damage of this weapon rather than half your Strength',
+  'Weapon Group (Swing or Thrust)': "This grants the Weapon Specialization effect of the listed weapon group in addition to the weapon's normal specialization benefit on a Swing or Thrust type attack. For example Club (Swing) means that the weapon applies the Club specialization effect on a successful Swing type maneuver.",
+  'Inaccurate': 'Drop one dice on all attack rolls made with the weapon',
+  'Very Inaccurate': 'Drop two dice on all attack rolls made with the weapon',
+  'Bullet Proof': 'Ignore AP from ranged attacks except those with the Penetrating trait',
+  'Penetrating': 'Allows you to bypass Bullet Proof and apply your AP against armor with that trait',
+  'Specialized': 'The armor value of this item is reduced to zero when it is depowered.',
+  'Hard': 'Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.',
+  'Woolworm': 'Applies its armor values against Firearm attacks or other non-magical effects that are able to penetrate armor without the Hard tag.',
+  'Uncommon': 'Cannot be purchased at a normal market. Only able to be found at large cities or country capitals.',
+  'Rare': 'Cannot be purchased without a special contact who can provide this good.',
+  'Arming Points': 'Count an entire set of Castle Forged Plate or Fitted Plate as two Weight lighter when wearing this item',
+};

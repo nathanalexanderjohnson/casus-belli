@@ -1,0 +1,33 @@
+{
+  "_id": "2y5ToDFL1DhbUtuB",
+  "_key": "!items!2y5ToDFL1DhbUtuB",
+  "name": "Hew",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Make a Swing at a object the target is carrying. If the target uses a Shield to protect against this attack add dice to your roll as if you used Tempo to enhance it (does not stack with Tempo). Upon a success deal damage to the object. If you dealt damage equal to or higher than the item's Hardness (minus any AP) it becomes damaged or destroyed if it is already damaged. If your damage dealt is double or greater than the item's Hardness destroy it outright.</p>",
+    "tier": "intermediate",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of being swung",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": "conditional"
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 1500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

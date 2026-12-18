@@ -1,0 +1,38 @@
+{
+  "_id": "PTFXKT8Ame7lBkMU",
+  "_key": "!items!PTFXKT8Ame7lBkMU",
+  "name": "Katana",
+  "type": "weapon",
+  "img": "icons/weapons/swords/scimitar-guard-wood.webp",
+  "system": {
+    "description": "<ul><li><strong>Variable Grip 1</strong>: May be wielding in two hands to increase its damage by the amount listed</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": "",
+    "traits": "Variable Grip 1",
+    "weaponLength": "long",
+    "swingTn": 6,
+    "thrustTn": 7,
+    "defense": 6,
+    "swingDamage": "3s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "e8jlz1NG5TH4bXqy",
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

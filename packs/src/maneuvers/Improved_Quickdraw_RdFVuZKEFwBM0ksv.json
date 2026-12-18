@@ -1,0 +1,35 @@
+{
+  "_id": "RdFVuZKEFwBM0ksv",
+  "_key": "!items!RdFVuZKEFwBM0ksv",
+  "name": "Improved Quickdraw",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Perform a Quick Draw as an instant action. You may draw up to two medium sized or smaller objects at once, using the larger to determine the difficulty.</p>",
+    "tier": "expert",
+    "stamina": 0,
+    "staminaVariable": true,
+    "requirements": "An up to two objects you can draw.",
+    "tags": [
+      "Instant"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 4300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

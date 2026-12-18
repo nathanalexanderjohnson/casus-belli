@@ -1,0 +1,36 @@
+{
+  "_id": "hFKZAVTqLNRPs0yt",
+  "_key": "!items!hFKZAVTqLNRPs0yt",
+  "name": "Terrify",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Make a Wits + Intimidation test against the target's Will. All opponents in the bout are targeted by this ability. Creatures who fail this test become Shaken until the end of your next turn.</p>",
+    "tier": "expert",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Capable of shouting",
+    "tags": [
+      "Secondary",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "intimidation",
+      "secondary": "wit",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "XMrU30MKBeHDhxoF",
+  "_key": "!items!XMrU30MKBeHDhxoF",
+  "name": "Kuni",
+  "type": "weapon",
+  "img": "icons/weapons/daggers/dagger-double-simple-black.webp",
+  "system": {
+    "description": "<ul><li><strong>Easily Concealable</strong></li><li><strong>Throwing</strong>: Able to be thrown without a penalty</li><li><strong>Uncommon</strong>: Cannot be purchased at a normal market. Only able to be found at large cities or country capitals.</li></ul>",
+    "category": "dagger",
+    "weaponType": "Dagger",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "",
+    "traits": "Easily Concealable, Throwing, Uncommon",
+    "weaponLength": "short",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 7,
+    "swingDamage": "2s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "e8jlz1NG5TH4bXqy",
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "LVpLOuFRHYZ4WSdd",
+  "_key": "!items!LVpLOuFRHYZ4WSdd",
+  "name": "Called Shot",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Choose an attack maneuver and execute it in addition to this one. Resolve it as normal and on a success choose a hit location.</p>",
+    "tier": "intermediate",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "The ability to perform an attack",
+    "tags": [
+      "Tempo"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 1300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

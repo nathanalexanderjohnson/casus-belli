@@ -1,0 +1,38 @@
+{
+  "_id": "1b6cNevtpJI10KML",
+  "_key": "!items!1b6cNevtpJI10KML",
+  "name": "Dayumi",
+  "type": "weapon",
+  "img": "icons/weapons/bows/longbow-recurve-leather-brown.webp",
+  "system": {
+    "description": "<ul><li><strong>Requires 5 Strength</strong></li></ul>",
+    "category": "ranged",
+    "weaponType": "Bow",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "",
+    "traits": "Requires 5 Strength",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 18,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "8p"
+  },
+  "effects": [],
+  "folder": "r1P4CrYBmjuGNhoZ",
+  "sort": 1300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

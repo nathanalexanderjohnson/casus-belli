@@ -1,0 +1,33 @@
+{
+  "_id": "vwXk2lTRAzZMp9dt",
+  "_key": "!items!vwXk2lTRAzZMp9dt",
+  "name": "Murder-Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Perform a Swing maneuver, on a hit decrease your Swing damage by one and turn all damage dealt to blunt damage. Apply the Club specialization effect to this attack.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a sword in Half-Sword stance",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

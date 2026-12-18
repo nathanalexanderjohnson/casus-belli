@@ -1,0 +1,38 @@
+{
+  "_id": "8XeLrlQEOnTYW4Mv",
+  "_key": "!items!8XeLrlQEOnTYW4Mv",
+  "name": "Warhammer",
+  "type": "weapon",
+  "img": "icons/weapons/hammers/hammer-war-spiked.webp",
+  "system": {
+    "description": "<ul><li><strong>Variable Grip 1b</strong>: May be wielding in two hands to increase its damage by the amount listed</li></ul>",
+    "category": "maul",
+    "weaponType": "Maul",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "20",
+    "traits": "Variable Grip 1b",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 9,
+    "defense": 7,
+    "swingDamage": "4b",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "Q99tgnNoRhUkfgSw",
+  "sort": 2800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

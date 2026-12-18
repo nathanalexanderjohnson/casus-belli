@@ -1,0 +1,38 @@
+{
+  "_id": "pioksXx8v0BewNtn",
+  "_key": "!items!pioksXx8v0BewNtn",
+  "name": "Greatsword",
+  "type": "weapon",
+  "img": "icons/weapons/swords/greatsword-crossguard-flanged.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li><li><strong>Whirling Death</strong>: You can parry up to two additional times per turn with this weapon at the cost of one Stamina for each additional parry. You may use the Beat maneuver on a number of targets equal to the number you may strike with the Cleave maneuver.</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 6,
+    "cost": "250",
+    "traits": "Two-Handed, Heavy, Whirling Death",
+    "weaponLength": "veryLong",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 7,
+    "swingDamage": "5s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

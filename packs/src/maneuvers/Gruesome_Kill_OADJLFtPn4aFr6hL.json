@@ -1,0 +1,36 @@
+{
+  "_id": "OADJLFtPn4aFr6hL",
+  "_key": "!items!OADJLFtPn4aFr6hL",
+  "name": "Gruesome Kill",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Cause all opponents in the bout to lose Tempo and become Frightened. Characters who are Touched by Fate or have a Will of five or more may make a pure Will test requiring successes equal to your Combatant Rank to resist this effect. Mindless characters or those immune to fear are not affected by this ability.</p>",
+    "tier": "legendary",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "You have just killed an opponent and have learned the Terrify maneuver.",
+    "tags": [
+      "Instant",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,35 @@
+{
+  "_id": "JS8nUiKVHKgkjkeL",
+  "_key": "!items!JS8nUiKVHKgkjkeL",
+  "name": "Rapid Rise",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Make a Agility + Athletics roll requiring three successes increased by one for each level of encumberance you are over your carrying capacity. On a success you stand up. On a failure you lose your primary action and movement but still manage to stand. You may spend extra Stamina to decrease the difficulty of this role by one per Stamina spent.</p>",
+    "tier": "intermediate",
+    "stamina": 1,
+    "staminaVariable": true,
+    "requirements": "You are not grabbed or unable to stand up",
+    "tags": [
+      "Secondary"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 2200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

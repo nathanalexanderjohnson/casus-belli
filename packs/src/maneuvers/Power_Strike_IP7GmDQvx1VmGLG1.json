@@ -1,0 +1,33 @@
+{
+  "_id": "IP7GmDQvx1VmGLG1",
+  "_key": "!items!IP7GmDQvx1VmGLG1",
+  "name": "Power Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Perform a Swing or Thrust maneuver and on a success deal 2 bonus damage.</p>",
+    "tier": "intermediate",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 1200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

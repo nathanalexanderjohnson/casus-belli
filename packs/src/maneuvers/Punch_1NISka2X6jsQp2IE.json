@@ -1,0 +1,35 @@
+{
+  "_id": "1NISka2X6jsQp2IE",
+  "_key": "!items!1NISka2X6jsQp2IE",
+  "name": "Punch",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Strike at a target with your fist. Not much more to say here.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "You have an unrestrained arm",
+    "tags": [
+      "Unarmed"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

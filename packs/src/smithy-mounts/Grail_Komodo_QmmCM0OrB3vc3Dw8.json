@@ -1,0 +1,25 @@
+{
+  "_id": "QmmCM0OrB3vc3Dw8",
+  "_key": "!items!QmmCM0OrB3vc3Dw8",
+  "name": "Grail Komodo",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "<ul><li><strong>Rare</strong>: Cannot be purchased without a special contact who can provide this good.</li><li><strong>Uncontrollable</strong></li><li><strong>Aggressive (8 | 10p/s)</strong></li></ul>",
+    "avs": 12,
+    "avp": 11,
+    "avb": 11,
+    "speed": 10,
+    "mettle": "Lethal",
+    "toughness": 24,
+    "traits": "Rare, Uncontrollable, Aggressive (8 | 10p/s)",
+    "cost": "-"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

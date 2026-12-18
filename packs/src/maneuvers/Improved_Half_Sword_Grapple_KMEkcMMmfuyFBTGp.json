@@ -1,0 +1,33 @@
+{
+  "_id": "KMEkcMMmfuyFBTGp",
+  "_key": "!items!KMEkcMMmfuyFBTGp",
+  "name": "Improved Half-Sword Grapple",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Perform a Thrust. On a successful hit after resolving the Thrust you may perform a Grab without any range penalty. They may only attempt to avoid this second maneuver with a Void or Unarmed Defense maneuver.</p>",
+    "tier": "legendary",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a sword in Half-Sword stance",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "thrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

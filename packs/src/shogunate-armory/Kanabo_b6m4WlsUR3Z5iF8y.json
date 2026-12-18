@@ -1,0 +1,38 @@
+{
+  "_id": "b6m4WlsUR3Z5iF8y",
+  "_key": "!items!b6m4WlsUR3Z5iF8y",
+  "name": "Kanabo",
+  "type": "weapon",
+  "img": "icons/weapons/maces/mace-spiked-banded-wood.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li></ul>",
+    "category": "maul",
+    "weaponType": "Maul",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 6,
+    "cost": "",
+    "traits": "Two-Handed, Heavy",
+    "weaponLength": "veryLong",
+    "swingTn": 6,
+    "thrustTn": 8,
+    "defense": 7,
+    "swingDamage": "5b",
+    "thrustDamage": "2b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "x0DXPKPVauVHlKBr",
+  "sort": 800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "7ldHXsKyckHXblRg",
+  "_key": "!items!7ldHXsKyckHXblRg",
+  "name": "Archeotech Trishot",
+  "type": "weapon",
+  "img": "icons/weapons/guns/gun-pistol-brass.webp",
+  "system": {
+    "description": "<ul><li><strong>Reload 1</strong>: Must spend X actions reloading this weapon</li><li><strong>Reloads one bullet at a time</strong></li><li><strong>Three shots</strong></li></ul>",
+    "category": "ranged",
+    "weaponType": "Pistol",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "-",
+    "traits": "Reload 1, Reloads one bullet at a time, Three shots",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 5,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "11b"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

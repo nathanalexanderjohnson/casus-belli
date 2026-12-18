@@ -1,0 +1,38 @@
+{
+  "_id": "4LJEToUc2P41BvwK",
+  "_key": "!items!4LJEToUc2P41BvwK",
+  "name": "Buckler",
+  "type": "weapon",
+  "img": "icons/equipment/shield/buckler-wooden-boss.webp",
+  "system": {
+    "description": "<ul><li><strong>Cannot Block ranged projectiles</strong></li><li><strong>Concealable</strong>: May be concealed without requiring a roll to hide the weapon from casual observation</li><li><strong>May be worn on your belt and drawn as normal with a weapon</strong></li></ul>",
+    "category": "shield",
+    "weaponType": "Shield",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "20",
+    "traits": "Cannot Block ranged projectiles, Concealable, May be worn on your belt and drawn as normal with a weapon",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": null,
+    "range": null,
+    "blockTn": 6,
+    "bashTn": 6,
+    "av": 3,
+    "hardness": 8,
+    "size": "Small",
+    "damage": "3b"
+  },
+  "effects": [],
+  "folder": "Y92NBfIu8bts4tbu",
+  "sort": 3800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

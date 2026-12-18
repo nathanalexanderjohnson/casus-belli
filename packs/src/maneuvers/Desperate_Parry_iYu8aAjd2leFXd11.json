@@ -1,0 +1,36 @@
+{
+  "_id": "iYu8aAjd2leFXd11",
+  "_key": "!items!iYu8aAjd2leFXd11",
+  "name": "Desperate Parry",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Roll a single dice at your parry TN. On a success you parry the attack. Can even parry arrows or bolts with this maneuver.</p>",
+    "tier": "legendary",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a parry and are about to be struck by an attack that could be parried.",
+    "tags": [
+      "Instant",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "defense",
+      "tn": null,
+      "fixedDice": 1,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

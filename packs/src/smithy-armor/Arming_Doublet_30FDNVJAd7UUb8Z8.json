@@ -1,0 +1,30 @@
+{
+  "_id": "30FDNVJAd7UUb8Z8",
+  "_key": "!items!30FDNVJAd7UUb8Z8",
+  "name": "Arming Doublet",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-leather-stitched.webp",
+  "system": {
+    "description": "<p>Skin layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Arming Points</strong>: Count an entire set of Castle Forged Plate or Fitted Plate as two Weight lighter when wearing this item</li></ul>",
+    "weight": 0,
+    "equipped": false,
+    "avs": 1,
+    "avp": 1,
+    "avb": 2,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "skin",
+    "setWeight": 0,
+    "traits": "Arming Points",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

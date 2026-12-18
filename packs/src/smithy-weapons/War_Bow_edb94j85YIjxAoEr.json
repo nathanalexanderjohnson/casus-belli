@@ -1,0 +1,38 @@
+{
+  "_id": "edb94j85YIjxAoEr",
+  "_key": "!items!edb94j85YIjxAoEr",
+  "name": "War Bow",
+  "type": "weapon",
+  "img": "icons/weapons/bows/shortbow-recurve.webp",
+  "system": {
+    "description": "",
+    "category": "ranged",
+    "weaponType": "Bow",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": "20",
+    "traits": "",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 14,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "7p"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

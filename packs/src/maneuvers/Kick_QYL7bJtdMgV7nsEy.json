@@ -1,0 +1,36 @@
+{
+  "_id": "QYL7bJtdMgV7nsEy",
+  "_key": "!items!QYL7bJtdMgV7nsEy",
+  "name": "Kick",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Kick at a target at Difficulty 7 with 1b as the Weapon Damage for this attack. Increase to 2b if you are wearing metal boots. If you succeed by a margin of 2 or more successes the target must make a Agility + Strength test, requiring successes equal to your Combatant Rank or be knocked prone.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Both legs are unrestrained",
+    "tags": [
+      "Unarmed",
+      "Reach +1"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": 7,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

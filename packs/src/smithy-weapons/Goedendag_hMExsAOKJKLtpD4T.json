@@ -1,0 +1,38 @@
+{
+  "_id": "hMExsAOKJKLtpD4T",
+  "_key": "!items!hMExsAOKJKLtpD4T",
+  "name": "Goedendag",
+  "type": "weapon",
+  "img": "icons/weapons/maces/mace-spiked-steel-wood.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li></ul>",
+    "category": "maul",
+    "weaponType": "Maul",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "25",
+    "traits": "Two-Handed, Heavy",
+    "weaponLength": "long",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 8,
+    "swingDamage": "4b",
+    "thrustDamage": "4p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "Q99tgnNoRhUkfgSw",
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

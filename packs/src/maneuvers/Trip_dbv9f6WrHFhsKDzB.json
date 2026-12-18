@@ -1,0 +1,36 @@
+{
+  "_id": "dbv9f6WrHFhsKDzB",
+  "_key": "!items!dbv9f6WrHFhsKDzB",
+  "name": "Trip",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Attempt to throw or trip your opponent. On a success gain Tempo and the target falls prone.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Both legs are unrestrained",
+    "tags": [
+      "Reach +1 Opt.",
+      "Unarmed"
+    ],
+    "used": false,
+    "grantsTempo": "success",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

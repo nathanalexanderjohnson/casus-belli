@@ -1,0 +1,30 @@
+{
+  "_id": "nJlkWumyt1iVlmQP",
+  "_key": "!items!nJlkWumyt1iVlmQP",
+  "name": "O-yoroi",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-banded-steel.webp",
+  "system": {
+    "description": "<p>Middle + Outer layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Hard</strong>: Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.</li><li><strong>Rare</strong>: Cannot be purchased without a special contact who can provide this good.</li></ul>",
+    "weight": 3,
+    "equipped": false,
+    "avs": 8,
+    "avp": 7,
+    "avb": 6,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "middleOuter",
+    "setWeight": 12,
+    "traits": "Hard, Rare",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": "gPVbuHjihrcsRdk6",
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

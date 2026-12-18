@@ -1,0 +1,22 @@
+{
+  "_id": "YCpOp7vSCe5TzN42",
+  "_key": "!items!YCpOp7vSCe5TzN42",
+  "name": "Mana Crystal",
+  "type": "item",
+  "img": "icons/commodities/gems/gem-faceted-radiant-blue.webp",
+  "system": {
+    "description": "",
+    "quantity": 1,
+    "weight": 0,
+    "equipped": false,
+    "weaponLength": "",
+    "cost": "50"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "8JYlXQ1AKeV7y1D8",
+  "_key": "!items!8JYlXQ1AKeV7y1D8",
+  "name": "Cavalry Shield",
+  "type": "weapon",
+  "img": "icons/equipment/shield/heater-wooden-brown-notched.webp",
+  "system": {
+    "description": "<ul><li><strong>Usable while Mounted</strong></li></ul>",
+    "category": "shield",
+    "weaponType": "Shield",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "2",
+    "traits": "Usable while Mounted",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": null,
+    "range": null,
+    "blockTn": 6,
+    "bashTn": 7,
+    "av": 1,
+    "hardness": 5,
+    "size": "Small",
+    "damage": "2b"
+  },
+  "effects": [],
+  "folder": "Y92NBfIu8bts4tbu",
+  "sort": 4000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
