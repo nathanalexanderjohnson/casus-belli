@@ -19,3 +19,5 @@ export {default as CasusBelliRite} from "./item-rite.mjs";
 export {default as CasusBelliMikoAbility} from "./item-mikoAbility.mjs";
 export {default as CasusBelliKenjutsu} from "./item-kenjutsu.mjs";
 export {default as CasusBelliSamuraiAbility} from "./item-samuraiAbility.mjs";
+export {default as CasusBelliWeapon} from "./item-weapon.mjs";
+export {default as CasusBelliMount} from "./item-mount.mjs";

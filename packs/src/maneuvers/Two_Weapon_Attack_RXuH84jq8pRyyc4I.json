@@ -1,0 +1,33 @@
+{
+  "_id": "RXuH84jq8pRyyc4I",
+  "_key": "!items!RXuH84jq8pRyyc4I",
+  "name": "Two-Weapon Attack",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Make two attack maneuvers - one with each weapon against a single or multiple targets. Suffer a 1 dice penalty on both of them.</p>",
+    "tier": "intermediate",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "The ability to perform an attack and wielding two weapons",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": -1,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 1700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "bHtj5Pyn2B0sFGZn",
+  "_key": "!items!bHtj5Pyn2B0sFGZn",
+  "name": "Estoc",
+  "type": "weapon",
+  "img": "icons/weapons/swords/greatsword-guard.webp",
+  "system": {
+    "description": "<ul><li><strong>Thin-Blade</strong>: Allows the weapon to gain the benefits of the dagger specialization.</li><li><strong>Variable Grip 1</strong>: May be wielding in two hands to increase its damage by the amount listed</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 3,
+    "cost": "80",
+    "traits": "Thin-Blade, Variable Grip 1",
+    "weaponLength": "long",
+    "swingTn": 8,
+    "thrustTn": 6,
+    "defense": 6,
+    "swingDamage": "1b",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

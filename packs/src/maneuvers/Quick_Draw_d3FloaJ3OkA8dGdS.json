@@ -1,0 +1,35 @@
+{
+  "_id": "d3FloaJ3OkA8dGdS",
+  "_key": "!items!d3FloaJ3OkA8dGdS",
+  "name": "Quick Draw",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Draw a weapon. You may perform this for free if the weapon's length is Short. If the weapon is medium or greater add one Stamina cost to this maneuver for each length level it exceeds short by.</p>",
+    "tier": "intermediate",
+    "stamina": 0,
+    "staminaVariable": true,
+    "requirements": "An object you can draw",
+    "tags": [
+      "Secondary"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 2100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

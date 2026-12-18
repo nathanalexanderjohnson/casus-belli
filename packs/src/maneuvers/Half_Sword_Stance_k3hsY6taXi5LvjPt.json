@@ -1,0 +1,35 @@
+{
+  "_id": "k3hsY6taXi5LvjPt",
+  "_key": "!items!k3hsY6taXi5LvjPt",
+  "name": "Half-Sword Stance",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Change your grip on your weapon into a half-sword position. Your reach is one less than the normal reach of your weapon and you become capable of executing maneuvers that require you to be in this stance. You may leave this stance during your turn as a Secondary action. Any Thrusts made with a weapon while in this stance have the Precise trait.</p>",
+    "tier": "expert",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "You are wielding a sword that is medium length or longer and being able to two-hand the sword.",
+    "tags": [
+      "Secondary"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

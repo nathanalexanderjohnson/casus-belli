@@ -1,0 +1,36 @@
+{
+  "_id": "jaFxshmRXqacimmT",
+  "_key": "!items!jaFxshmRXqacimmT",
+  "name": "Thread the Needle",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Make a Agility + Athletics test against your opponent's Agility + Athletics for each opponent you are trying to use this against. All opponents who fail this test are still engaged with you but cannot attack you or be attacked by you until the start of your next turn. You must face at least one opponent therefore if all of them fail you choose one to still be able to attack you.</p>",
+    "tier": "master",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "You are fighting multiple opponents and able to move",
+    "tags": [
+      "Secondary",
+      "Void"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

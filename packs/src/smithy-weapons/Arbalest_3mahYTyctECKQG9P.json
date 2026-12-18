@@ -1,0 +1,38 @@
+{
+  "_id": "3mahYTyctECKQG9P",
+  "_key": "!items!3mahYTyctECKQG9P",
+  "name": "Arbalest",
+  "type": "weapon",
+  "img": "icons/weapons/crossbows/crossbow-heavy.webp",
+  "system": {
+    "description": "<ul><li><strong>Reload 2</strong>: Must spend X actions reloading this weapon</li><li><strong>AP 3</strong>: Subtract X from the target&#39;s armor when calculating damage against Hard armor</li></ul>",
+    "category": "ranged",
+    "weaponType": "Flatbow",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "200",
+    "traits": "Reload 2, AP 3",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 10,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "8p"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

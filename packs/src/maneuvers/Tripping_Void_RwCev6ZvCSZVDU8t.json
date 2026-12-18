@@ -1,0 +1,36 @@
+{
+  "_id": "RwCev6ZvCSZVDU8t",
+  "_key": "!items!RwCev6ZvCSZVDU8t",
+  "name": "Tripping Void",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Perform a Void. On a success the target falls prone.</p>",
+    "tier": "legendary",
+    "stamina": 3,
+    "staminaVariable": false,
+    "requirements": "Must be at medium or short range and capable of performing a Trip",
+    "tags": [
+      "Defense",
+      "Void"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

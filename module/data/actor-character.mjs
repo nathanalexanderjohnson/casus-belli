@@ -57,6 +57,9 @@ export default class CasusBelliCharacter extends CasusBelliActorBase {
       max: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 })
     });
 
+    // Holding Tempo (gained and spent by maneuvers; spending it on a roll adds CONFIG.CASUSBELLI.tempoDice).
+    schema.tempo = new fields.BooleanField({ required: true, initial: false });
+
     schema.carryingCapacity = new fields.SchemaField({
       value: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 }),
       max: new fields.NumberField({ ...requiredInteger, initial: 0, min: 0 })
@@ -252,6 +255,14 @@ export default class CasusBelliCharacter extends CasusBelliActorBase {
     // includes modifiers, and saving that back would compound them).
     this.arcaneMightBase = this.arcaneMight ?? 0;
     this.arcaneMight = Math.ceil((this.arcaneMight ?? 0) + (this.arcaneMightModifier ?? 0));
+
+    // Movement under conditions, kept apart from the entered speed for the same reason:
+    // Stunned halves it (rounded up) and Prone limits you to a crawl of one.
+    const statuses = this.parent?.statuses ?? new Set();
+    let speed = this.speed?.value ?? 0;
+    if (statuses.has('stunned')) speed = Math.ceil(speed / 2);
+    if (statuses.has('prone')) speed = Math.min(speed, 1);
+    if (this.speed) this.speed.effective = speed;
 
     // Loop through attributes, and add their modifiers to our sheet output.
     for (const key in this.attributes) {

@@ -82,7 +82,9 @@
       "rite": "Rite",
       "mikoAbility": "Miko Ability",
       "kenjutsu": "Kenjutsu",
-      "samuraiAbility": "Samurai Ability"
+      "samuraiAbility": "Samurai Ability",
+      "weapon": "Weapon",
+      "mount": "Mount"
     }
   }
 }

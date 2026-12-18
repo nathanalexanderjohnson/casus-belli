@@ -1,0 +1,36 @@
+{
+  "_id": "r95FXVBgPgIUGBvE",
+  "_key": "!items!r95FXVBgPgIUGBvE",
+  "name": "Mobile Void",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Attempt a Void. Upon a success you may change the combat distance by one. If you score two or more successes over your opponents roll you may change the length by two instead.</p>",
+    "tier": "expert",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Must be standing and able to move",
+    "tags": [
+      "Defense",
+      "Void"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 4200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

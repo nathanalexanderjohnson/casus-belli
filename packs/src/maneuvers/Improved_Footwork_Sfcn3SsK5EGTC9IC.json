@@ -1,0 +1,36 @@
+{
+  "_id": "Sfcn3SsK5EGTC9IC",
+  "_key": "!items!Sfcn3SsK5EGTC9IC",
+  "name": "Improved Footwork",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Make a Agility + Athletics test against your opponent's Agility + Athletics. Upon a success you may decrease or increase the combat length by one.  You may change the length by two if you get two or more bonus successes.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Must be standing and able to move",
+    "tags": [
+      "Secondary",
+      "Void"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

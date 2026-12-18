@@ -1,0 +1,35 @@
+{
+  "_id": "MWACXACDxwXTrG4Q",
+  "_key": "!items!MWACXACDxwXTrG4Q",
+  "name": "Riposte",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Make a Parry. If you succeed your attacker becomes Off-Balance until the end of your next turn.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a parry",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "defense",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

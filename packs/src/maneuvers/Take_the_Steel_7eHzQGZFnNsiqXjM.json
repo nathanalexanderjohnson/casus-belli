@@ -1,0 +1,33 @@
+{
+  "_id": "7eHzQGZFnNsiqXjM",
+  "_key": "!items!7eHzQGZFnNsiqXjM",
+  "name": "Take the Steel",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Attempt to strike your opponent while gaining an upper hand in the engagement. Perform a Swing or Thrust maneuver and gain Tempo if you resolve a successful hit.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Must be able to performing a Swing or Thrust",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "success",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 4400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

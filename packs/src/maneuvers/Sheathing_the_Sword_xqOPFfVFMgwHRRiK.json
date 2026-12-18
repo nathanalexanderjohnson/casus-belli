@@ -1,0 +1,36 @@
+{
+  "_id": "xqOPFfVFMgwHRRiK",
+  "_key": "!items!xqOPFfVFMgwHRRiK",
+  "name": "Sheathing the Sword",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Perform a Reckless Blow against the attacker which they cannot perform any defensive maneuver against save for those which are Instant. You likewise may not perform any defensive maneuver save for an Instant one against their incoming attack.They may choose to abandon their attack which would allow them to defend instead. Their attack resolves before yours.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Targeted by an opponent's melee attack and have learned Reckless Blow",
+    "tags": [
+      "Defense",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": "always"
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

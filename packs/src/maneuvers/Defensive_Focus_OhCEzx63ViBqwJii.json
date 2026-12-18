@@ -1,0 +1,36 @@
+{
+  "_id": "OhCEzx63ViBqwJii",
+  "_key": "!items!OhCEzx63ViBqwJii",
+  "name": "Defensive Focus",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Add the dice bonus of Tempo to a defense of your choice made before the start of your next turn. You must choose to use the bonus before</p><p><em>The rules text on the maneuver sheet ends mid-sentence (\"You must choose to use the bonus before\").</em></p>",
+    "tier": "master",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Must be capable of at least one Defense",
+    "tags": [
+      "Tempo",
+      "Secondary"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,36 @@
+{
+  "_id": "ozTyd7f6C0EsZSR4",
+  "_key": "!items!ozTyd7f6C0EsZSR4",
+  "name": "Rush",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Attempt to close the distance regardless of cost. Until the start of your next turn you cannot perform any defenses except for Void or Block maneuvers. Make a contested Agility + Athletics test against the opponent you are trying to get closer to. On a success you close the distance by one immediately, on a failure you close the distance by one at the start of your next turn. You may choose to fail this test.</p>",
+    "tier": "intermediate",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Able to move unimpaired",
+    "tags": [
+      "Ign. Reach",
+      "Void"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

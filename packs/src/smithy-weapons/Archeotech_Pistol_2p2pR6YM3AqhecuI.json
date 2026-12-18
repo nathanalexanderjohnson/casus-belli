@@ -1,0 +1,38 @@
+{
+  "_id": "2p2pR6YM3AqhecuI",
+  "_key": "!items!2p2pR6YM3AqhecuI",
+  "name": "Archeotech Pistol",
+  "type": "weapon",
+  "img": "icons/weapons/guns/gun-pistol-flintlock-metal.webp",
+  "system": {
+    "description": "<ul><li><strong>Reload 1</strong>: Must spend X actions reloading this weapon</li></ul>",
+    "category": "ranged",
+    "weaponType": "Pistol",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "-",
+    "traits": "Reload 1",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 5,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "12b"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

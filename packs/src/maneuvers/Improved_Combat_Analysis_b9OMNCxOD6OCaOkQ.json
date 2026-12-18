@@ -1,0 +1,36 @@
+{
+  "_id": "b9OMNCxOD6OCaOkQ",
+  "_key": "!items!b9OMNCxOD6OCaOkQ",
+  "name": "Improved Combat Analysis",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Observe your opponent and look for an opening. Gain Tempo.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Must be aware of the general location of at least one opponent",
+    "tags": [
+      "Secondary",
+      "Limited"
+    ],
+    "used": false,
+    "grantsTempo": "use",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 5200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

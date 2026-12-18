@@ -1,0 +1,35 @@
+{
+  "_id": "YqS791jEA5AmcITg",
+  "_key": "!items!YqS791jEA5AmcITg",
+  "name": "Cutdown",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>You may immediately make a Swing or Thrust against another valid creature.</p>",
+    "tier": "legendary",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "You have just killed an opponent",
+    "tags": [
+      "Instant"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

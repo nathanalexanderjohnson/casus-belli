@@ -1,0 +1,38 @@
+{
+  "_id": "0ww4QSuSmUqsCGIj",
+  "_key": "!items!0ww4QSuSmUqsCGIj",
+  "name": "Long Bow",
+  "type": "weapon",
+  "img": "icons/weapons/bows/longbow-recurve-brown.webp",
+  "system": {
+    "description": "<ul><li><strong>Requires 3 Strength</strong></li><li><strong>Requires special training</strong></li><li><strong>Not usuable while mounted</strong></li></ul>",
+    "category": "ranged",
+    "weaponType": "Bow",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 3,
+    "cost": "100",
+    "traits": "Requires 3 Strength, Requires special training, Not usuable while mounted",
+    "weaponLength": "",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": 6,
+    "range": 20,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": "8p"
+  },
+  "effects": [],
+  "folder": "4E7wlEQ0Z7lU2Wy6",
+  "sort": 3300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

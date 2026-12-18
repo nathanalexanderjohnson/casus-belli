@@ -1,0 +1,38 @@
+{
+  "_id": "excyc0UhYPo1GYF2",
+  "_key": "!items!excyc0UhYPo1GYF2",
+  "name": "Flanged Mace",
+  "type": "weapon",
+  "img": "icons/weapons/maces/mace-flanged-steel.webp",
+  "system": {
+    "description": "<ul><li><strong>AP 2</strong>: Subtract X from the target&#39;s armor when calculating damage against Hard armor</li></ul>",
+    "category": "maul",
+    "weaponType": "Maul",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": "10",
+    "traits": "AP 2",
+    "weaponLength": "short",
+    "swingTn": 6,
+    "thrustTn": 8,
+    "defense": 8,
+    "swingDamage": "3b",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "Q99tgnNoRhUkfgSw",
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

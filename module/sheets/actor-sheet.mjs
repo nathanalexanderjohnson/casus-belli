@@ -4,6 +4,7 @@ import {
 } from '../helpers/effects.mjs';
 import { formatRollContent, openRollDialog } from '../helpers/rolls.mjs';
 import { endScene, rest } from '../helpers/scene-rest.mjs';
+import { useManeuver } from '../helpers/maneuvers.mjs';
 import {
   bloodlineLabel,
   canDrawFromBeast,
@@ -125,6 +126,9 @@ export class CasusBelliActorSheet extends ActorSheet {
     // Arcane Might inputs edit the entered value; show the effective one when flaws change it.
     context.arcaneMightModified = actorData.type === 'character'
       && context.system.arcaneMight !== context.system.arcaneMightBase;
+    context.speedModified = actorData.type === 'character'
+      && context.system.speed?.effective !== undefined
+      && context.system.speed.effective !== context.system.speed.value;
 
     // Adding a pointer to CONFIG.CASUSBELLI
     context.config = CONFIG.CASUSBELLI;
@@ -532,6 +536,8 @@ export class CasusBelliActorSheet extends ActorSheet {
     const wounds = [];
     const armors = [];
     const gadgets = [];
+    const weapons = [];
+    const mounts = [];
     // Iterate through items, allocating to containers
     for (let i of context.items) {
       i.img = i.img || Item.DEFAULT_ICON;
@@ -539,12 +545,26 @@ export class CasusBelliActorSheet extends ActorSheet {
       if (i.type === 'item') {
         gear.push(i);
       }
+      // Weapons and shields: stat summary and whether they have a length (melee).
+      else if (i.type === 'weapon') {
+        const system = this.actor.items.get(i._id)?.system;
+        i.summary = system?.summary ?? '';
+        i.isMelee = system?.isMelee ?? true;
+        weapons.push(i);
+      }
+      else if (i.type === 'mount') {
+        mounts.push(i);
+      }
       // Append to features.
       else if (i.type === 'feature') {
         features.push(i);
       }
-      // Append to maneuvers.
+      // Append to maneuvers (with their Stamina label, tier, and whether a Limited use is spent).
       else if (i.type === 'maneuver') {
+        const system = this.actor.items.get(i._id)?.system;
+        i.staminaLabel = system?.staminaLabel ?? '';
+        i.tierLabel = CONFIG.CASUSBELLI.maneuverTiers[i.system.tier] ?? '';
+        i.usedUp = Boolean(system?.limited && system.used);
         maneuvers.push(i);
       }
       // Append to wounds.
@@ -553,6 +573,8 @@ export class CasusBelliActorSheet extends ActorSheet {
       }
       // Append to armors.
       else if (i.type === 'armor') {
+        // The Wt column shows the weight as worn (per-location Weight × locations).
+        i.wornWeight = CONFIG.Item.dataModels.armor.wornWeight(i.system);
         armors.push(i);
       }
       // Append to boons or banes.
@@ -646,7 +668,13 @@ export class CasusBelliActorSheet extends ActorSheet {
 
     // Assign and return
     context.gear = gear;
+    context.weapons = weapons;
+    context.mounts = mounts;
     context.features = features;
+    // Maneuvers by tier (Basic first), then by name.
+    const tierOrder = Object.keys(CONFIG.CASUSBELLI.maneuverTiers);
+    const tierIndex = (m) => (tierOrder.indexOf(m.system.tier) + tierOrder.length + 1) % (tierOrder.length + 1);
+    maneuvers.sort((a, b) => tierIndex(a) - tierIndex(b) || a.name.localeCompare(b.name));
     context.maneuvers = maneuvers;
     context.wounds = wounds;
     context.boons = boons;
@@ -684,6 +712,20 @@ export class CasusBelliActorSheet extends ActorSheet {
     // Add Inventory Item
     html.on('click', '.item-create', this._onItemCreate.bind(this));
 
+    // Use a maneuver: pays its costs and opens its roll (or posts it to chat).
+    html.on('click', '.maneuver-use', (ev) => {
+      ev.preventDefault();
+      const li = $(ev.currentTarget).parents('.item');
+      const item = this.actor.items.get(li.data('itemId'));
+      if (item) useManeuver(this.actor, item);
+    });
+
+    // Gain or lose Tempo.
+    html.on('click', '.toggle-tempo', (ev) => {
+      ev.preventDefault();
+      this.actor.update({ 'system.tempo': !this.actor.system.tempo });
+    });
+
     // Toggle wound bleeding (only meaningful when not treated)
     html.on('click', '.wound-toggle-bleeding', (ev) => {
       const li = $(ev.currentTarget).parents('.item');
@@ -714,6 +756,14 @@ export class CasusBelliActorSheet extends ActorSheet {
       const li = $(ev.currentTarget).parents('.item');
       const item = this.actor.items.get(li.data('itemId'));
       item.update({ 'system.equipped': !item.system.equipped });
+    });
+
+    // Weapon length (blank = not a weapon); equipped weapons give the actor's reach in bouts.
+    html.on('change', '.item-weapon-length-select', (ev) => {
+      ev.stopPropagation();
+      const li = $(ev.currentTarget).parents('.item');
+      const item = this.actor.items.get(li.data('itemId'));
+      item?.update({ 'system.weaponLength': ev.currentTarget.value });
     });
 
     // Toggle individual armor location
@@ -1011,110 +1061,17 @@ export class CasusBelliActorSheet extends ActorSheet {
       return roll;
     }
 
-    // Handle system-value rolls (Arcane Might, Sense the Unseen, Arcane Lore)
+    // Handle system-value rolls (Arcane Might, Sense the Unseen, Arcane Lore, Arithmetic Spark)
     if (dataset.rollType === 'system-value') {
       const valuePath = dataset.valuePath;
-      const value = foundry.utils.getProperty(this.actor.system, valuePath);
-      if (!value) return;
-
-      const rollData = this.actor.getRollData();
-
-      const buildOptions = () => {
-        let options = '<option value="">None (Single Roll)</option>';
-        const defaultSecond = dataset.defaultSecond;
-
-        for (const [attrKey, attrLabel] of Object.entries(CONFIG.CASUSBELLI.attributes)) {
-          const displayName = game.i18n.localize(attrLabel);
-          const abbr = game.i18n.localize(CONFIG.CASUSBELLI.attributeAbbreviations[attrKey]);
-          const selected = attrKey === defaultSecond ? ' selected' : '';
-          options += `<option value="${attrKey}"${selected}>${displayName} (${abbr})</option>`;
-        }
-
-        for (const [skillKey, skillLabel] of Object.entries(CONFIG.CASUSBELLI.skills)) {
-          const displayName = game.i18n.localize(skillLabel);
-          options += `<option value="${skillKey}">${displayName}</option>`;
-        }
-
-        return options;
-      };
-
-      const dialogContent = `
-        <form>
-          <div class="form-group">
-            <label>Target Number:</label>
-            <input type="number" name="tn" value="6" min="1" max="10"/>
-          </div>
-          <div class="form-group">
-            <label>Dice Modifier:</label>
-            <input type="number" name="diceMod" value="0"/>
-          </div>
-          <div class="form-group">
-            <label>Combine with (optional):</label>
-            <select name="secondKey">${buildOptions()}</select>
-          </div>
-        </form>
-      `;
-
-      new Dialog({
-        title: `Roll ${dataset.label}`,
-        content: dialogContent,
-        classes: ['casus-belli', 'casus-belli-roll-dialog'],
-        buttons: {
-          roll: {
-            label: "Roll",
-            callback: async (html) => {
-              const tn = parseInt(html.find('[name="tn"]').val()) || 6;
-              const diceMod = parseInt(html.find('[name="diceMod"]').val()) || 0;
-              const secondKey = html.find('[name="secondKey"]').val();
-
-              let totalDice = value;
-              let flavor = `${dataset.label} (TN ${tn})`;
-
-              if (secondKey) {
-                const secondValue = rollData[secondKey]?.value;
-                if (secondValue) {
-                  totalDice += secondValue;
-
-                  let secondLabel = '';
-                  if (CONFIG.CASUSBELLI.attributes[secondKey]) {
-                    secondLabel = game.i18n.localize(CONFIG.CASUSBELLI.attributes[secondKey]);
-                  } else if (CONFIG.CASUSBELLI.skills[secondKey]) {
-                    secondLabel = game.i18n.localize(CONFIG.CASUSBELLI.skills[secondKey]);
-                  }
-
-                  flavor = `${dataset.label} + ${secondLabel} (TN ${tn})`;
-                }
-              }
-
-              if (diceMod !== 0) {
-                totalDice += diceMod;
-                const modSign = diceMod > 0 ? `+${diceMod}` : `${diceMod}`;
-                flavor += ` [${modSign} dice]`;
-              }
-
-              totalDice = Math.max(1, totalDice);
-
-              const formula = `${totalDice}d10cs>=${tn}`;
-              const roll = new Roll(formula, rollData);
-              await roll.evaluate();
-              roll.toMessage({
-                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                flavor: flavor,
-                content: formatRollContent(roll, tn),
-                rollMode: game.settings.get('core', 'rollMode'),
-                flags: {
-                  'casus-belli': {
-                    actorId: this.actor.id,
-                    tn: tn,
-                  },
-                },
-              });
-            }
-          }
-        },
-        default: "roll"
-      }).render(true);
-      return;
+      const value = Number(foundry.utils.getProperty(this.actor.system, valuePath)) || 0;
+      if (value <= 0) return;
+      return openRollDialog(this.actor, {
+        key: valuePath,
+        value,
+        label: dataset.label,
+        defaultSecond: dataset.defaultSecond ?? '',
+      });
     }
 
     // Handle attribute and skill rolls (and the ninja ability roll: Arcane Might + Agility)

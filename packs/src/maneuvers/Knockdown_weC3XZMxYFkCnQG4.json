@@ -1,0 +1,33 @@
+{
+  "_id": "weC3XZMxYFkCnQG4",
+  "_key": "!items!weC3XZMxYFkCnQG4",
+  "name": "Knockdown",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Perform a Swing and resolve the maneuver as normal. Additionally on a success the target must make a Strength + Endurance test requiring a number of successes equal to your Combatant Rank or fall prone. May not be used against a creature of size Large or greater.</p>",
+    "tier": "legendary",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a Two-Handed weapon",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 5800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

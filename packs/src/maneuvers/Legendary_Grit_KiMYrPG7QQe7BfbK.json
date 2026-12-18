@@ -1,0 +1,36 @@
+{
+  "_id": "KiMYrPG7QQe7BfbK",
+  "_key": "!items!KiMYrPG7QQe7BfbK",
+  "name": "Legendary Grit",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Reduce damage as with the normal Grit maneuver, however you are no longer restricted to using it against only melee attacks and may use it even when surprised.</p>",
+    "tier": "legendary",
+    "stamina": 3,
+    "staminaVariable": false,
+    "requirements": "You are about to suffer a wound",
+    "tags": [
+      "Instant",
+      "Repeatable"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "end",
+      "secondary": "combatantRank",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "hCBb1LiFbCckMF2G",
+  "_key": "!items!hCBb1LiFbCckMF2G",
+  "name": "Unbalancing Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Perform a Swing or a Thrust on a success resolve the maneuver as normal, and apply the effect of a successful Unbalance maneuver.</p>",
+    "tier": "legendary",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

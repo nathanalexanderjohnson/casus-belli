@@ -1,0 +1,35 @@
+{
+  "_id": "IHMAJnRUq05iLfiM",
+  "_key": "!items!IHMAJnRUq05iLfiM",
+  "name": "Repositional Defense",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Make a Block or Parry maneuver which on a success grants the additional effect of allowing you to change the combat length by one with the attacker.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a shield or weapon capable of performing a Parry",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "defense",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 4000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

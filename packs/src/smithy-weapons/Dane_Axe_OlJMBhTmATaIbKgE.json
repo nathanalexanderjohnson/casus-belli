@@ -1,0 +1,38 @@
+{
+  "_id": "OlJMBhTmATaIbKgE",
+  "_key": "!items!OlJMBhTmATaIbKgE",
+  "name": "Dane Axe",
+  "type": "weapon",
+  "img": "icons/weapons/axes/axe-battle-simple.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li><li><strong>AP 2</strong>: Subtract X from the target&#39;s armor when calculating damage against Hard armor</li></ul>",
+    "category": "axe",
+    "weaponType": "Axe",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "20",
+    "traits": "Two-Handed, Heavy, AP 2",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 8,
+    "defense": 7,
+    "swingDamage": "4s",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "3ZAZvdYYGV1PQTaR",
+  "sort": 2300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

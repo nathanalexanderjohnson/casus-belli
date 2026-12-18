@@ -1,0 +1,38 @@
+{
+  "_id": "X8JwCKcuu9sql2gC",
+  "_key": "!items!X8JwCKcuu9sql2gC",
+  "name": "Naginata",
+  "type": "weapon",
+  "img": "icons/weapons/polearms/glaive-simple-hooked.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Haft-Strike</strong>: Enables Half-Strike maneuvers</li></ul>",
+    "category": "polearm",
+    "weaponType": "Polearm",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 5,
+    "cost": "",
+    "traits": "Two-Handed, Haft-Strike",
+    "weaponLength": "extremelyLong",
+    "swingTn": 6,
+    "thrustTn": 7,
+    "defense": 6,
+    "swingDamage": "5s",
+    "thrustDamage": "2p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "MKQtE463pOXHAY8s",
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

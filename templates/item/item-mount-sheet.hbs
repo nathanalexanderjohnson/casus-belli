@@ -1,0 +1,52 @@
+<form class='{{cssClass}}' autocomplete='off'>
+  <header class='sheet-header'>
+    <img class='profile-img' src='{{item.img}}' data-edit='img' title='{{item.name}}' />
+    <div class='header-fields'>
+      <h1 class='charname'><input name='name' type='text' value='{{item.name}}' placeholder='Mount Name' /></h1>
+
+      <div class='grid grid-3col'>
+        <div class='resource'>
+          <label class='resource-label' title='Slashing Armor Value'>AVS</label>
+          <input type='number' name='system.avs' value='{{system.avs}}' min='0' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='Piercing Armor Value'>AVP</label>
+          <input type='number' name='system.avp' value='{{system.avp}}' min='0' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='Blunt Armor Value'>AVB</label>
+          <input type='number' name='system.avb' value='{{system.avb}}' min='0' data-dtype='Number' />
+        </div>
+      </div>
+      <div class='grid grid-4col'>
+        <div class='resource'>
+          <label class='resource-label'>Speed</label>
+          <input type='number' name='system.speed' value='{{system.speed}}' min='0' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Mettle</label>
+          <input type='text' name='system.mettle' value='{{system.mettle}}' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Toughness</label>
+          <input type='number' name='system.toughness' value='{{system.toughness}}' min='0' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='In sous'>Cost</label>
+          <input type='text' name='system.cost' value='{{system.cost}}' />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class='sheet-tabs tabs' data-group='primary'>
+    <a class='item' data-tab='description'>Description</a>
+  </nav>
+
+  <section class='sheet-body'>
+    <div class='tab' data-group='primary' data-tab='description'>
+      {{> "systems/casus-belli/templates/item/parts/item-traits.hbs"}}
+      {{editor enrichedDescription target='system.description' engine='prosemirror' button=true editable=editable}}
+    </div>
+  </section>
+</form>

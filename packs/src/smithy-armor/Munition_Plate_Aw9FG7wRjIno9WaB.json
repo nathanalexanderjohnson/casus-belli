@@ -1,0 +1,30 @@
+{
+  "_id": "Aw9FG7wRjIno9WaB",
+  "_key": "!items!Aw9FG7wRjIno9WaB",
+  "name": "Munition Plate",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-steel.webp",
+  "system": {
+    "description": "<p>Outer layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Hard</strong>: Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.</li></ul>",
+    "weight": 4,
+    "equipped": false,
+    "avs": 7,
+    "avp": 6,
+    "avb": 4,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "outer",
+    "setWeight": 16,
+    "traits": "Hard",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

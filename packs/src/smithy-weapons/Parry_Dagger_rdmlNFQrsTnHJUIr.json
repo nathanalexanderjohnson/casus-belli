@@ -1,0 +1,38 @@
+{
+  "_id": "rdmlNFQrsTnHJUIr",
+  "_key": "!items!rdmlNFQrsTnHJUIr",
+  "name": "Parry Dagger",
+  "type": "weapon",
+  "img": "icons/weapons/daggers/dagger-double-black.webp",
+  "system": {
+    "description": "<ul><li><strong>Concealable</strong>: May be concealed without requiring a roll to hide the weapon from casual observation</li><li><strong>Parry Assist</strong>: Can be used to parry with another weapon. If so increase the parry by one dice and neither weapon may parry till the start of your next turn. Cannot be used against an attack by a weapon with the Heavy trait.</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "5",
+    "traits": "Concealable, Parry Assist",
+    "weaponLength": "short",
+    "swingTn": 7,
+    "thrustTn": 7,
+    "defense": 6,
+    "swingDamage": "1s",
+    "thrustDamage": "2p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -10,6 +10,9 @@ export default class CasusBelliItem extends CasusBelliItemBase {
     schema.quantity = new fields.NumberField({ ...requiredInteger, initial: 1, min: 1 });
     schema.weight = new fields.NumberField({ required: true, nullable: false, initial: 0, min: 0 });
     schema.equipped = new fields.BooleanField({ required: true, initial: false });
+    // Weapon length (a key of CONFIG.CASUSBELLI.weaponLengths); blank means the item isn't a weapon.
+    schema.weaponLength = new fields.StringField({ required: true, blank: true, initial: '' });
+    schema.cost = new fields.StringField({ required: true, blank: true, initial: '' }); // In sous
 
     // Break down roll formula into three independent fields
     schema.roll = new fields.SchemaField({

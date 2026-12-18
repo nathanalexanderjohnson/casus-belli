@@ -89,6 +89,22 @@
 
       </div>
 
+      {{!-- Layer, set weight, cost --}}
+      <div class='grid grid-3col'>
+        <div class='resource'>
+          <label class='resource-label'>Layer</label>
+          <select name='system.layer'>{{selectOptions config.armorLayers selected=system.layer}}</select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='Weight of the full set'>Set Weight</label>
+          <input type='number' name='system.setWeight' value='{{system.setWeight}}' min='0' step='any' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='In sous'>Cost</label>
+          <input type='text' name='system.cost' value='{{system.cost}}' />
+        </div>
+      </div>
+
     </div>
   </header>
 
@@ -103,6 +119,7 @@
 
     {{! Description Tab }}
     <div class='tab' data-group='primary' data-tab='description'>
+      {{> "systems/casus-belli/templates/item/parts/item-traits.hbs"}}
       {{editor
         enrichedDescription
         target='system.description'

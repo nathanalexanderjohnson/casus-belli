@@ -1,0 +1,33 @@
+{
+  "_id": "jR8s6sePLDBpwAfI",
+  "_key": "!items!jR8s6sePLDBpwAfI",
+  "name": "Shield Bash",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-blood-red.webp",
+  "system": {
+    "description": "<p>Make an attack with your shield. Upon a successful strike deal damage as normal and you may force the target one combat length away. If you make at least 2 success over your opponent's roll then you may extend the combat length by two. Add dice to this attack as if you had spent Tempo if a Parry is used to defend against this maneuver.</p>",
+    "tier": "intermediate",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Wielding a shield",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "bash",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": "conditional"
+    }
+  },
+  "effects": [],
+  "folder": "Xb4xzYMsIpxSMXB6",
+  "sort": 1400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

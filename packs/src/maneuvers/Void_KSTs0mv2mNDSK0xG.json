@@ -1,0 +1,36 @@
+{
+  "_id": "KSTs0mv2mNDSK0xG",
+  "_key": "!items!KSTs0mv2mNDSK0xG",
+  "name": "Void",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Attempt to dodge out of the way of an attack. Make a Athletics + Agility roll avoiding the attack on a success.</p>",
+    "tier": "basic",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Must be capable of movement",
+    "tags": [
+      "Defense",
+      "Void"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "athletics",
+      "secondary": "agi",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

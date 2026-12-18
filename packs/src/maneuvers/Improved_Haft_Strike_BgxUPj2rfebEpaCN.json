@@ -1,0 +1,35 @@
+{
+  "_id": "BgxUPj2rfebEpaCN",
+  "_key": "!items!BgxUPj2rfebEpaCN",
+  "name": "Improved Haft-Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Perform a Haft-Strike on a success resolve as normal and apply the weapon specialization effect of a Club.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon in a Two-Handed grip that has the Haft-Strike trait",
+    "tags": [
+      "Reach -1"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swing",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

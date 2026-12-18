@@ -1,0 +1,30 @@
+{
+  "_id": "Gp2NrYgXl16Ac5ST",
+  "_key": "!items!Gp2NrYgXl16Ac5ST",
+  "name": "Brigandine",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-steel.webp",
+  "system": {
+    "description": "<p>Outer layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Hard</strong>: Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.</li><li><strong>Uncommon</strong>: Cannot be purchased at a normal market. Only able to be found at large cities or country capitals.</li></ul>",
+    "weight": 1.5,
+    "equipped": false,
+    "avs": 6,
+    "avp": 5,
+    "avb": 4,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "outer",
+    "setWeight": 6,
+    "traits": "Hard, Uncommon",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

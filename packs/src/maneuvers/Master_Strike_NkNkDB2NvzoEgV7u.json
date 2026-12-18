@@ -1,0 +1,35 @@
+{
+  "_id": "NkNkDB2NvzoEgV7u",
+  "_key": "!items!NkNkDB2NvzoEgV7u",
+  "name": "Master Strike",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-slashes-red.webp",
+  "system": {
+    "description": "<p>Perform a parry against an attack. On a success resolve a successful Swing or Thrust against them with a number of successes equal to your bonus successes.</p>",
+    "tier": "legendary",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a parry",
+    "tags": [
+      "Defense"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "defense",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "FCA2SCuH2GouwE96",
+  "sort": 6300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

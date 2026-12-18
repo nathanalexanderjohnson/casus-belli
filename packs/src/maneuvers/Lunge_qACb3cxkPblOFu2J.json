@@ -1,0 +1,35 @@
+{
+  "_id": "qACb3cxkPblOFu2J",
+  "_key": "!items!qACb3cxkPblOFu2J",
+  "name": "Lunge",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Perform a Thrust maneuver, on a success after resolving the Thrust you may close the distance by one level.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a thrust",
+    "tags": [
+      "Reach +1"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "thrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 2600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

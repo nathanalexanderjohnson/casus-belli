@@ -1,0 +1,38 @@
+{
+  "_id": "CUUGNZFFUwWWiMJA",
+  "_key": "!items!CUUGNZFFUwWWiMJA",
+  "name": "Nodachi",
+  "type": "weapon",
+  "img": "icons/weapons/swords/scimitar-worn-blue.webp",
+  "system": {
+    "description": "<ul><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "",
+    "traits": "Heavy",
+    "weaponLength": "veryLong",
+    "swingTn": 6,
+    "thrustTn": 7,
+    "defense": 6,
+    "swingDamage": "4s",
+    "thrustDamage": "4p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "e8jlz1NG5TH4bXqy",
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

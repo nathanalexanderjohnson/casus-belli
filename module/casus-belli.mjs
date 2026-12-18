@@ -1,6 +1,7 @@
 // Import document classes.
 import { CasusBelliActor } from './documents/actor.mjs';
 import { CasusBelliItem } from './documents/item.mjs';
+import { CasusBelliCombat, CasusBelliCombatant, CasusBelliInitiativeRoll } from './documents/combat.mjs';
 // Import sheet classes.
 import { CasusBelliActorSheet } from './sheets/actor-sheet.mjs';
 import { CasusBelliItemSheet } from './sheets/item-sheet.mjs';
@@ -8,6 +9,10 @@ import { CasusBelliItemSheet } from './sheets/item-sheet.mjs';
 import { preloadHandlebarsTemplates } from './helpers/templates.mjs';
 import { CASUSBELLI } from './helpers/config.mjs';
 import { migrateWorldSamuraiLists } from './helpers/samurai.mjs';
+import { applyCondition, onConditionUpdated, registerConditions, removeCondition } from './helpers/conditions.mjs';
+import { createBout, onWeaponChanged, removeBout, renderBoutTracker } from './helpers/bouts.mjs';
+import { onRenderChatMessage, onUpdateChatMessage, recordLuckTotal } from './helpers/defense.mjs';
+import { onCreateGritMessage, onRenderDamageMessage, onUpdateGritMessage } from './helpers/damage.mjs';
 // Import DataModel classes
 import * as models from './data/_module.mjs';
 
@@ -22,6 +27,10 @@ Hooks.once('init', function () {
     CasusBelliActor,
     CasusBelliItem,
     rollItemMacro,
+    applyCondition,
+    removeCondition,
+    createBout,
+    removeBout,
   };
   game['casus-belli'] = game.casusBelli;
 
@@ -33,13 +42,33 @@ Hooks.once('init', function () {
    * Set an initiative formula for the system
    * @type {String}
    */
+  // Initiative: a Wits + Agility pool at TN 6; the result is the number of successes.
   CONFIG.Combat.initiative = {
-    formula: '1d10 + @agi.value',
-    decimals: 2,
+    formula: '(max(1, @wit.value + @agi.value))d10cs>=6',
+    decimals: 0,
   };
+
+  // Combat conditions replace Foundry's default token status effects.
+  registerConditions();
+  Hooks.on('updateActiveEffect', onConditionUpdated);
+
+  // Bouts: shown in the Combat Tracker; weapon changes re-sort the turn order.
+  Hooks.on('renderCombatTracker', renderBoutTracker);
+  Hooks.on('renderChatMessageHTML', onRenderChatMessage);
+  Hooks.on('updateChatMessage', onUpdateChatMessage);
+  Hooks.on('renderChatMessageHTML', onRenderDamageMessage);
+  Hooks.on('createChatMessage', onCreateGritMessage);
+  Hooks.on('updateChatMessage', onUpdateGritMessage);
+  Hooks.on('createItem', (item) => onWeaponChanged(item));
+  Hooks.on('deleteItem', (item) => onWeaponChanged(item));
+  Hooks.on('updateItem', (item, changes) => onWeaponChanged(item, changes));
 
   // Define custom Document and DataModel classes
   CONFIG.Actor.documentClass = CasusBelliActor;
+  CONFIG.Combat.documentClass = CasusBelliCombat;
+  CONFIG.Combatant.documentClass = CasusBelliCombatant;
+  // Initiative rolls count crits; registered so chat messages rebuild them with the same total.
+  CONFIG.Dice.rolls.push(CasusBelliInitiativeRoll);
 
   // Note that you don't need to declare a DataModel
   // for the base actor/item classes - they are included
@@ -63,7 +92,9 @@ Hooks.once('init', function () {
     rite: models.CasusBelliRite,
     mikoAbility: models.CasusBelliMikoAbility,
     kenjutsu: models.CasusBelliKenjutsu,
-    samuraiAbility: models.CasusBelliSamuraiAbility
+    samuraiAbility: models.CasusBelliSamuraiAbility,
+    weapon: models.CasusBelliWeapon,
+    mount: models.CasusBelliMount
   };
   CONFIG.Item.typeLabels = {
     item: 'Item',
@@ -79,7 +110,9 @@ Hooks.once('init', function () {
     rite: 'Rite',
     mikoAbility: 'Miko Ability',
     kenjutsu: 'Kenjutsu',
-    samuraiAbility: 'Samurai Ability'
+    samuraiAbility: 'Samurai Ability',
+    weapon: 'Weapon',
+    mount: 'Mount'
   };
 
   // Set type-specific default icons so items don't use the bag icon.
@@ -96,6 +129,8 @@ Hooks.once('init', function () {
     mikoAbility: 'icons/svg/angel.svg',
     kenjutsu: 'icons/svg/sword.svg',
     samuraiAbility: 'icons/svg/combat.svg',
+    weapon: 'icons/svg/sword.svg',
+    mount: 'icons/creatures/reptiles/lizard-iguana-green.webp',
   });
 
   // Active Effects are never copied to the Actor,
@@ -184,6 +219,9 @@ Hooks.on('getChatMessageContextOptions', (application, menuItems) => {
       const newCritCount = Math.floor(newTens / 2);
       const newTotal = reroll.total + newCritCount * 2;
       const combinedTotal = originalTotal + newTotal;
+
+      // An attack or defense compares its combined total.
+      await recordLuckTotal(message, combinedTotal);
 
       // Deduct one luck point
       await actor.update({

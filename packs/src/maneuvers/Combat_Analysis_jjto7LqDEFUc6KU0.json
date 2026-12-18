@@ -1,0 +1,33 @@
+{
+  "_id": "jjto7LqDEFUc6KU0",
+  "_key": "!items!jjto7LqDEFUc6KU0",
+  "name": "Combat Analysis",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Observe your opponent and look for an opening. Gain Tempo.</p>",
+    "tier": "expert",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Must be aware of the general location of at least one opponent",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "use",
+    "roll": {
+      "primary": "",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

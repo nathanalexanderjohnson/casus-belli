@@ -13,7 +13,7 @@
           value='{{item.name}}'
           placeholder='Name'
         /></h1>
-      <div class='grid grid-2col'>
+      <div class='grid grid-3col'>
         <div class='resource'>
           <label class='resource-label'>Quantity</label>
           <input
@@ -32,6 +32,10 @@
             data-dtype='Number'
           />
         </div>
+        <div class='resource'>
+          <label class='resource-label' title='In sous'>Cost</label>
+          <input type='text' name='system.cost' value='{{system.cost}}' />
+        </div>
       </div>
       <div class='resource'>
         <label class='checkbox-label'>
@@ -42,6 +46,13 @@
           />
           Equipped
         </label>
+      </div>
+      <div class='resource'>
+        <label class='resource-label'>Weapon Length</label>
+        <select name='system.weaponLength'>
+          <option value=''>— Not a weapon —</option>
+          {{selectOptions config.weaponLengths selected=system.weaponLength}}
+        </select>
       </div>
     </div>
   </header>

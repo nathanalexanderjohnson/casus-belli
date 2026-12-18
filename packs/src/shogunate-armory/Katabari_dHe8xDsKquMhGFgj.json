@@ -1,0 +1,30 @@
+{
+  "_id": "dHe8xDsKquMhGFgj",
+  "_key": "!items!dHe8xDsKquMhGFgj",
+  "name": "Katabari",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-layered-leather-stitched.webp",
+  "system": {
+    "description": "<p>Skin layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p>",
+    "weight": 0,
+    "equipped": false,
+    "avs": 1,
+    "avp": 1,
+    "avb": 2,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "skin",
+    "setWeight": 0,
+    "traits": "",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": "gPVbuHjihrcsRdk6",
+  "sort": 1400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

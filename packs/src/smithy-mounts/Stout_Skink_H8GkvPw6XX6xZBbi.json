@@ -1,0 +1,25 @@
+{
+  "_id": "H8GkvPw6XX6xZBbi",
+  "_key": "!items!H8GkvPw6XX6xZBbi",
+  "name": "Stout Skink",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "",
+    "avs": 1,
+    "avp": 1,
+    "avb": 1,
+    "speed": 6,
+    "mettle": "Minor",
+    "toughness": 4,
+    "traits": "",
+    "cost": "50"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

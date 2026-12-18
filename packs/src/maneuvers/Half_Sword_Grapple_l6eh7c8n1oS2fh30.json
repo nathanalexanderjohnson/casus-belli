@@ -1,0 +1,33 @@
+{
+  "_id": "l6eh7c8n1oS2fh30",
+  "_key": "!items!l6eh7c8n1oS2fh30",
+  "name": "Half-Sword Grapple",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>Perform a Grab maneuver using your sword rather than performing it as an unarmed maneuver. The atttack is made using your melee skill and is done at the Reach of your sword.</p>",
+    "tier": "expert",
+    "stamina": 1,
+    "staminaVariable": false,
+    "requirements": "Wielding a sword in Half-Sword stance",
+    "tags": [],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

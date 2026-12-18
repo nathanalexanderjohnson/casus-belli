@@ -1,0 +1,38 @@
+{
+  "_id": "4tqHN3V5q2caBoCm",
+  "_key": "!items!4tqHN3V5q2caBoCm",
+  "name": "Tanto",
+  "type": "weapon",
+  "img": "icons/weapons/daggers/dagger-curved-guard.webp",
+  "system": {
+    "description": "<ul><li><strong>Concealable</strong>: May be concealed without requiring a roll to hide the weapon from casual observation</li></ul>",
+    "category": "dagger",
+    "weaponType": "Dagger",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "",
+    "traits": "Concealable",
+    "weaponLength": "short",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 6,
+    "swingDamage": "3s",
+    "thrustDamage": "2p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "e8jlz1NG5TH4bXqy",
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

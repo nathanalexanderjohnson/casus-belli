@@ -1,0 +1,38 @@
+{
+  "_id": "Q3TBPNA5dcLnBF7g",
+  "_key": "!items!Q3TBPNA5dcLnBF7g",
+  "name": "Short Sword",
+  "type": "weapon",
+  "img": "icons/weapons/swords/shortsword-guard-brown.webp",
+  "system": {
+    "description": "<ul><li><strong>Concealable</strong>: May be concealed without requiring a roll to hide the weapon from casual observation</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "40",
+    "traits": "Concealable",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 6,
+    "swingDamage": "3s",
+    "thrustDamage": "2p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

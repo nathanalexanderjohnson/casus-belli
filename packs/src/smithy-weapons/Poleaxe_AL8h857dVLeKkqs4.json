@@ -1,0 +1,38 @@
+{
+  "_id": "AL8h857dVLeKkqs4",
+  "_key": "!items!AL8h857dVLeKkqs4",
+  "name": "Poleaxe",
+  "type": "weapon",
+  "img": "icons/weapons/axes/axe-battle-heavy-jagged.webp",
+  "system": {
+    "description": "<ul><li><strong>Two-Handed</strong></li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li><li><strong>Haft-Strike</strong>: Enables Half-Strike maneuvers</li></ul>",
+    "category": "axe",
+    "weaponType": "Axe",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 6,
+    "cost": "25",
+    "traits": "Two-Handed, Heavy, Haft-Strike",
+    "weaponLength": "long",
+    "swingTn": 6,
+    "thrustTn": 6,
+    "defense": 7,
+    "swingDamage": "5s",
+    "thrustDamage": "4p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "3ZAZvdYYGV1PQTaR",
+  "sort": 2400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -3,6 +3,7 @@
     <div class='item-name'>{{localize 'Name'}}</div>
     <div class='item-description item-prop'>{{localize 'Description'}}</div>
     <div class='item-prop item-equipped' title='Equipped'>E</div>
+    <div class='item-prop item-weapon-length' title='Weapon length (blank if not a weapon)'>Length</div>
     <div class='item-weight item-prop'>Wt</div>
     <div class='item-controls'>
       <a
@@ -35,6 +36,12 @@
         <a class='item-toggle-equipped' title='Toggle Equipped'>
           <i class='fas fa-shield-alt' style='{{#unless item.system.equipped}}opacity: 0.2;{{/unless}}'></i>
         </a>
+      </div>
+      <div class='item-prop item-weapon-length'>
+        <select class='item-weapon-length-select' {{#unless @root.editable}}disabled{{/unless}}>
+          <option value=''>—</option>
+          {{selectOptions @root.config.weaponLengths selected=item.system.weaponLength}}
+        </select>
       </div>
       <div class='item-weight item-prop'>{{item.system.weight}}</div>
       <div class='item-controls'>

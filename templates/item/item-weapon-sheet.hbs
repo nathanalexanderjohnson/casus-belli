@@ -1,0 +1,137 @@
+<form class='{{cssClass}}' autocomplete='off'>
+  <header class='sheet-header'>
+    <img class='profile-img' src='{{item.img}}' data-edit='img' title='{{item.name}}' />
+    <div class='header-fields'>
+      <h1 class='charname'><input name='name' type='text' value='{{item.name}}' placeholder='Weapon Name' /></h1>
+
+      <div class='grid grid-4col'>
+        <div class='resource'>
+          <label class='resource-label'>Category</label>
+          <select name='system.category'>{{selectOptions config.weaponCategories selected=system.category}}</select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Type</label>
+          <input type='text' name='system.weaponType' value='{{system.weaponType}}' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Weight</label>
+          <input type='number' name='system.weight' value='{{system.weight}}' min='0' step='any' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='In sous'>Cost</label>
+          <input type='text' name='system.cost' value='{{system.cost}}' />
+        </div>
+      </div>
+
+      <div class='resource'>
+        <label class='checkbox-label'>
+          <input type='checkbox' name='system.equipped' {{#if system.equipped}}checked{{/if}} />
+          Equipped
+        </label>
+      </div>
+    </div>
+  </header>
+
+  {{! Sheet Tab Navigation }}
+  <nav class='sheet-tabs tabs' data-group='primary'>
+    <a class='item' data-tab='stats'>Stats</a>
+    <a class='item' data-tab='description'>Description</a>
+    <a class='item' data-tab='effects'>Effects</a>
+  </nav>
+
+  <section class='sheet-body'>
+    <div class='tab' data-group='primary' data-tab='stats'>
+      {{#if isMelee}}
+      <div class='grid grid-4col'>
+        <div class='resource'>
+          <label class='resource-label'>Length</label>
+          <select name='system.weaponLength'>
+            <option value=''>—</option>
+            {{selectOptions config.weaponLengths selected=system.weaponLength}}
+          </select>
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Swing TN</label>
+          <input type='number' name='system.swingTn' value='{{system.swingTn}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Thrust TN</label>
+          <input type='number' name='system.thrustTn' value='{{system.thrustTn}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Defense</label>
+          <input type='number' name='system.defense' value='{{system.defense}}' data-dtype='Number' />
+        </div>
+      </div>
+      <div class='grid grid-2col'>
+        <div class='resource'>
+          <label class='resource-label' title='s = slashing, p = piercing, b = blunt'>Swing Damage</label>
+          <input type='text' name='system.swingDamage' value='{{system.swingDamage}}' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='s = slashing, p = piercing, b = blunt'>Thrust Damage</label>
+          <input type='text' name='system.thrustDamage' value='{{system.thrustDamage}}' />
+        </div>
+      </div>
+      {{/if}}
+
+      {{#if isRanged}}
+      <div class='grid grid-3col'>
+        <div class='resource'>
+          <label class='resource-label'>Shoot TN</label>
+          <input type='number' name='system.shootTn' value='{{system.shootTn}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Range</label>
+          <input type='number' name='system.range' value='{{system.range}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='s = slashing, p = piercing, b = blunt'>Damage</label>
+          <input type='text' name='system.damage' value='{{system.damage}}' />
+        </div>
+      </div>
+      {{/if}}
+
+      {{#if isShield}}
+      <div class='grid grid-3col'>
+        <div class='resource'>
+          <label class='resource-label'>Block TN</label>
+          <input type='number' name='system.blockTn' value='{{system.blockTn}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Shieldbash TN</label>
+          <input type='number' name='system.bashTn' value='{{system.bashTn}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label' title='s = slashing, p = piercing, b = blunt'>Damage</label>
+          <input type='text' name='system.damage' value='{{system.damage}}' />
+        </div>
+      </div>
+      <div class='grid grid-3col'>
+        <div class='resource'>
+          <label class='resource-label'>AV</label>
+          <input type='number' name='system.av' value='{{system.av}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Hardness</label>
+          <input type='number' name='system.hardness' value='{{system.hardness}}' data-dtype='Number' />
+        </div>
+        <div class='resource'>
+          <label class='resource-label'>Size</label>
+          <input type='text' name='system.size' value='{{system.size}}' />
+        </div>
+      </div>
+      {{/if}}
+
+      {{> "systems/casus-belli/templates/item/parts/item-traits.hbs"}}
+    </div>
+
+    <div class='tab' data-group='primary' data-tab='description'>
+      {{editor enrichedDescription target='system.description' engine='prosemirror' button=true editable=editable}}
+    </div>
+
+    <div class='tab effects' data-group='primary' data-tab='effects'>
+      {{> "systems/casus-belli/templates/item/parts/item-effects.hbs"}}
+    </div>
+  </section>
+</form>

@@ -5,6 +5,7 @@
 import { endScene as ninjaEndScene, fullRest as ninjaRest } from './ninja.mjs';
 import { mikoRest } from './miko.mjs';
 import { resetSamuraiUses } from './samurai.mjs';
+import { resetLimitedManeuvers } from './maneuvers.mjs';
 
 /**
  * End the current scene for a character.
@@ -13,6 +14,8 @@ import { resetSamuraiUses } from './samurai.mjs';
  * @param {Actor} actor
  */
 export async function endScene(actor) {
+  // Every class: Limited maneuvers can be used again.
+  await resetLimitedManeuvers(actor);
   switch (actor.system.magicType) {
     case 'ninja':
       await ninjaEndScene(actor);

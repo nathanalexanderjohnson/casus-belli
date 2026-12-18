@@ -1,0 +1,38 @@
+{
+  "_id": "BdEu7pH3bJvoEv2W",
+  "_key": "!items!BdEu7pH3bJvoEv2W",
+  "name": "Falchion",
+  "type": "weapon",
+  "img": "icons/weapons/swords/scimitar-broad.webp",
+  "system": {
+    "description": "<ul><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li></ul>",
+    "category": "blade",
+    "weaponType": "Blade",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 2,
+    "cost": "80",
+    "traits": "Heavy",
+    "weaponLength": "medium",
+    "swingTn": 6,
+    "thrustTn": 7,
+    "defense": 6,
+    "swingDamage": "4s",
+    "thrustDamage": "1p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "PC69ToESWsO4A090",
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

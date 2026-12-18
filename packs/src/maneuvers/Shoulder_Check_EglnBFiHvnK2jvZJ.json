@@ -1,0 +1,36 @@
+{
+  "_id": "EglnBFiHvnK2jvZJ",
+  "_key": "!items!EglnBFiHvnK2jvZJ",
+  "name": "Shoulder Check",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p><em>The rules text for this maneuver is missing from the maneuver sheet.</em></p>",
+    "tier": "expert",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "",
+    "tags": [
+      "Reach +1 Opt.",
+      "Unarmed"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

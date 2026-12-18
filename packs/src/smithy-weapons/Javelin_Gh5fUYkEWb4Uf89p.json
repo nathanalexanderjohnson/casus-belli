@@ -1,0 +1,38 @@
+{
+  "_id": "Gh5fUYkEWb4Uf89p",
+  "_key": "!items!Gh5fUYkEWb4Uf89p",
+  "name": "Javelin",
+  "type": "weapon",
+  "img": "icons/weapons/polearms/javelin.webp",
+  "system": {
+    "description": "<ul><li><strong>Throwing</strong>: Able to be thrown without a penalty</li></ul>",
+    "category": "polearm",
+    "weaponType": "Polearm",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 1,
+    "cost": "",
+    "traits": "Throwing",
+    "weaponLength": "long",
+    "swingTn": 7,
+    "thrustTn": 6,
+    "defense": 8,
+    "swingDamage": "1b",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "t3wBHasczjCdI0iv",
+  "sort": 1500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

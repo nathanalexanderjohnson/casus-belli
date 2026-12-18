@@ -1,0 +1,25 @@
+{
+  "_id": "tfH3QIJ7uQle46DE",
+  "_key": "!items!tfH3QIJ7uQle46DE",
+  "name": "Walking Gecko",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "",
+    "avs": 0,
+    "avp": 0,
+    "avb": 0,
+    "speed": 8,
+    "mettle": "Minor",
+    "toughness": 4,
+    "traits": "",
+    "cost": "100"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

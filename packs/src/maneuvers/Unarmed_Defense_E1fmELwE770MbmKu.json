@@ -1,0 +1,37 @@
+{
+  "_id": "E1fmELwE770MbmKu",
+  "_key": "!items!E1fmELwE770MbmKu",
+  "name": "Unarmed Defense",
+  "type": "maneuver",
+  "img": "icons/skills/melee/strike-sword-steel-yellow.webp",
+  "system": {
+    "description": "<p>Attempt to defend yourself from an attack or grapple with nothing but your bare-hands. You cannot perform this maneuver against ranged attacks unless you can parry ranged attacks. Perform this at Difficulty 7 if used against a weapon attack. Upon successfully blocking a weapon attack suffer a basic Thrust or Swing from the attacker at 0 bonus successes. If you perform a successful Unarmed Defense while grappled by the attacker decrease the grapple severity by one.</p>",
+    "tier": "basic",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "",
+    "tags": [
+      "Defense",
+      "Reach -1",
+      "Unarmed"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "unarmed",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "84fcdIdkiDUr6qYs",
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "9YRAV3BPU5MU3xDE",
+  "_key": "!items!9YRAV3BPU5MU3xDE",
+  "name": "Flail",
+  "type": "weapon",
+  "img": "icons/weapons/maces/flail-ball-grey.webp",
+  "system": {
+    "description": "<ul><li><strong>Flail</strong>: Blocks and Parries are reduced by two dice against swings from this weapon.</li><li><strong>Heavy</strong>: Attacks from this weapon may not be parried by a dagger and any parry attempted against this weapon may not benefit from Parry Assist.</li></ul>",
+    "category": "maul",
+    "weaponType": "Maul",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 4,
+    "cost": "100",
+    "traits": "Flail, Heavy",
+    "weaponLength": "short",
+    "swingTn": 7,
+    "thrustTn": 9,
+    "defense": 9,
+    "swingDamage": "4b",
+    "thrustDamage": "1b",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "Q99tgnNoRhUkfgSw",
+  "sort": 2500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

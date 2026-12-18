@@ -1,0 +1,30 @@
+{
+  "_id": "D4bZZa0YxanmzFKN",
+  "_key": "!items!D4bZZa0YxanmzFKN",
+  "name": "Banded Mail",
+  "type": "armor",
+  "img": "icons/equipment/chest/breastplate-banded-steel.webp",
+  "system": {
+    "description": "<p>Middle & Outer layer. A full set covers the head, arms, chest and legs; Weight is per location, Set Weight for all four.</p><ul><li><strong>Hard</strong>: Represents metalic armor. While providing no direct benefits or drawbacks has many interactions with other traits.</li></ul>",
+    "weight": 2,
+    "equipped": false,
+    "avs": 6,
+    "avp": 3,
+    "avb": 1,
+    "locationHead": true,
+    "locationArms": true,
+    "locationChest": true,
+    "locationLegs": true,
+    "layer": "middleOuter",
+    "setWeight": 8,
+    "traits": "Hard",
+    "cost": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

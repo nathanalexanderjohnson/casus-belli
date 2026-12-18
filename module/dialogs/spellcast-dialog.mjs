@@ -1,3 +1,5 @@
+import { conditionRollModifiers } from '../helpers/conditions.mjs';
+
 export class SpellcastDialog extends Application {
   constructor(actor, coreData, options = {}) {
     super(options);
@@ -164,14 +166,19 @@ export class SpellcastDialog extends Application {
       translocate = true;
     }
 
+    // Conditions: only the penalties that apply to every roll (situational ones need the GM's call).
+    const conditions = conditionRollModifiers(this.actor, () => false, ['wil', 'arcaneMight']);
+
     const finalComplexity = Math.max(0, complexity + complexityMod);
-    const totalDice = Math.max(1, dice + bonusDice);
+    const totalDice = Math.max(1, dice + bonusDice + conditions.dice);
 
     return {
       complexity,
       finalComplexity,
       totalDice,
       translocate,
+      conditionNotes: conditions.notes,
+      conditionAutoFail: conditions.autoFail,
       scourgeCount: this._data.scourgeOptions.length,
       potencyLabel: potencyComplexity,
       connectionLabel: this._data.connections.join(', ') || 'None',
@@ -184,6 +191,12 @@ export class SpellcastDialog extends Application {
     event.preventDefault();
     this._readPageData(this.element, this._page);
     const data = this._gatherRollData();
+
+    // Casting is not an Instant action, so a Stunned caster cannot cast.
+    if (data.conditionAutoFail) {
+      ui.notifications.warn(`${this.actor.name} is ${data.conditionAutoFail} and can only take Instant actions.`);
+      return;
+    }
 
     if (data.scourgeCount > 0) {
       const currentScourge = this.actor.system.scourge.value;
@@ -218,6 +231,7 @@ export class SpellcastDialog extends Application {
 
     let flavor = `Casting ${this.coreData.name} (TN 6)`;
     if (withScourge) flavor += ' [Scourge]';
+    if (data.conditionNotes?.length) flavor += ` [${data.conditionNotes.join(', ')}]`;
 
     const resultText = success ? 'Spell Succeeds!' : 'Spell Fails!';
     const failureMargin = data.finalComplexity - totalSuccesses;

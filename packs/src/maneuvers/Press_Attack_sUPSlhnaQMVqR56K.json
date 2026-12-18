@@ -1,0 +1,35 @@
+{
+  "_id": "sUPSlhnaQMVqR56K",
+  "_key": "!items!sUPSlhnaQMVqR56K",
+  "name": "Press Attack",
+  "type": "maneuver",
+  "img": "icons/skills/melee/weapons-crossed-swords-purple.webp",
+  "system": {
+    "description": "<p>Perform a Swing or Thrust maneuver with a two dice penalty.</p>",
+    "tier": "master",
+    "stamina": 2,
+    "staminaVariable": false,
+    "requirements": "Wielding a weapon capable of executing a Swing or Thrust",
+    "tags": [
+      "Secondary"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "swingOrThrust",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": -2,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "3wh73kpL7jENwCYl",
+  "sort": 4800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

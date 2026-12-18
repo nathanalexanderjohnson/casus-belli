@@ -1,3 +1,4 @@
+import { traitGlossary } from '../helpers/equipment.mjs';
 import {
   onManageActiveEffect,
   prepareActiveEffectCategories,
@@ -22,6 +23,12 @@ export class CasusBelliItemSheet extends ItemSheet {
         },
       ],
     });
+  }
+
+  constructor(...args) {
+    super(...args);
+    // Weapons open on their stat block.
+    if (this.item.type === 'weapon' && this._tabs?.[0]) this._tabs[0].active = 'stats';
   }
 
   /** @override */
@@ -84,6 +91,18 @@ export class CasusBelliItemSheet extends ItemSheet {
         selected: currentTags.includes(tag),
       }));
       context.hasTags = currentTags.length > 0;
+
+      // Rules text of the selected tags, and the roll options.
+      const rules = CONFIG.CASUSBELLI.maneuverTagRules ?? {};
+      context.tagRules = currentTags
+        .map((tag) => ({ name: tag, description: rules[tag] ?? (/^Reach/.test(tag) ? rules['Reach X'] : null) }))
+        .filter((t) => t.description);
+      context.maneuverLimited = currentTags.includes('Limited');
+      const loc = (s) => game.i18n.localize(s);
+      const attributes = Object.fromEntries(Object.entries(CONFIG.CASUSBELLI.attributes).map(([k, v]) => [k, loc(v)]));
+      const skills = Object.fromEntries(Object.entries(CONFIG.CASUSBELLI.skills).map(([k, v]) => [k, loc(v)]));
+      context.rollKeys = { '': '— No roll —', ...skills, ...attributes };
+      context.secondKeys = { '': '— Player chooses —', ...attributes, ...skills, combatantRank: 'Combatant Rank' };
     }
 
     // Technique and bloodline select options
@@ -165,6 +184,16 @@ export class CasusBelliItemSheet extends ItemSheet {
     // Inject derived total complexity for gadget items
     if (this.item.type === 'gadget') {
       context.system.totalComplexity = this.item.system.totalComplexity;
+    }
+
+    // Equipment: trait rules text, and which weapon stat block applies.
+    if (['weapon', 'armor', 'mount'].includes(this.item.type)) {
+      context.traitGlossary = traitGlossary(this.item.system.traits);
+    }
+    if (this.item.type === 'weapon') {
+      context.isMelee = this.item.system.isMelee;
+      context.isRanged = this.item.system.category === 'ranged';
+      context.isShield = this.item.system.category === 'shield';
     }
 
     return context;

@@ -1,0 +1,37 @@
+{
+  "_id": "DygWfH5uFdKC4Qcr",
+  "_key": "!items!DygWfH5uFdKC4Qcr",
+  "name": "Disarm",
+  "type": "maneuver",
+  "img": "icons/skills/melee/swords-parry-block-blue.webp",
+  "system": {
+    "description": "<p>You attempt to disarm the opponent. On a success you may force a Strength + Athletics test against either their Agility or Strength + Melee (or Athletics if you attempting to disarm something that is not a weapon). On a failure they drop the item they are holding in the chosen hand.  If they are wielding a two-handed weapon when you target them with this ability grant them one automatic success on the test. Close to your desired reach on a success. Only ignore reach if you are attempting to disarm their longest weapon. You may not target a hand using a shield with this maneuver.</p>",
+    "tier": "expert",
+    "stamina": null,
+    "staminaVariable": false,
+    "requirements": "Fighting an opponent holding at least one item while having Tempo.",
+    "tags": [
+      "Tempo",
+      "Unarmed",
+      "Ign. Reach"
+    ],
+    "used": false,
+    "grantsTempo": "",
+    "roll": {
+      "primary": "melee",
+      "secondary": "",
+      "tnSource": "",
+      "tn": null,
+      "fixedDice": null,
+      "diceMod": 0,
+      "tempoDice": ""
+    }
+  },
+  "effects": [],
+  "folder": "Pz5exy5x7dU9o5X7",
+  "sort": 3300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

@@ -1,0 +1,38 @@
+{
+  "_id": "yJ7zTeYAN4tFSVAB",
+  "_key": "!items!yJ7zTeYAN4tFSVAB",
+  "name": "Kabutowari",
+  "type": "weapon",
+  "img": "icons/weapons/daggers/dagger-bone-black.webp",
+  "system": {
+    "description": "<ul><li><strong>Easily Concealable</strong></li><li><strong>AP 1</strong>: Subtract X from the target&#39;s armor when calculating damage against Hard armor</li></ul>",
+    "category": "dagger",
+    "weaponType": "Dagger",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "",
+    "traits": "Easily Concealable, AP 1",
+    "weaponLength": "short",
+    "swingTn": 7,
+    "thrustTn": 6,
+    "defense": 8,
+    "swingDamage": "1s",
+    "thrustDamage": "3p",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "e8jlz1NG5TH4bXqy",
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

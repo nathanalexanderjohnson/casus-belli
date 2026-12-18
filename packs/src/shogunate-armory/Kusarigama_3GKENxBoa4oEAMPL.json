@@ -1,0 +1,38 @@
+{
+  "_id": "3GKENxBoa4oEAMPL",
+  "_key": "!items!3GKENxBoa4oEAMPL",
+  "name": "Kusarigama",
+  "type": "weapon",
+  "img": "icons/weapons/sickles/sickle-kusarigama-chain.webp",
+  "system": {
+    "description": "<p>Ninja sickle + chain. Stats to be determined.</p>",
+    "category": "specialty",
+    "weaponType": "",
+    "equipped": false,
+    "quantity": 1,
+    "weight": 0,
+    "cost": "",
+    "traits": "",
+    "weaponLength": "short",
+    "swingTn": null,
+    "thrustTn": null,
+    "defense": null,
+    "swingDamage": "",
+    "thrustDamage": "",
+    "shootTn": null,
+    "range": null,
+    "blockTn": null,
+    "bashTn": null,
+    "av": null,
+    "hardness": null,
+    "size": "",
+    "damage": ""
+  },
+  "effects": [],
+  "folder": "JO06gU58WIFT8RuZ",
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

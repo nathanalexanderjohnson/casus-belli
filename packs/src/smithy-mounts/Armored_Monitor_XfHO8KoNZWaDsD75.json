@@ -1,0 +1,25 @@
+{
+  "_id": "XfHO8KoNZWaDsD75",
+  "_key": "!items!XfHO8KoNZWaDsD75",
+  "name": "Armored Monitor",
+  "type": "mount",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "description": "",
+    "avs": 8,
+    "avp": 7,
+    "avb": 6,
+    "speed": 8,
+    "mettle": "Major",
+    "toughness": 12,
+    "traits": "",
+    "cost": "750"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
