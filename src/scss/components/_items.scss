@@ -181,6 +181,58 @@
   padding: 0 8px;
 }
 
+// Collapsible groups inside an items list (maneuver tiers, ninjutsu elements).
+.item-group {
+  list-style: none;
+
+  .item-group-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  // A button only for keyboard access: undo Foundry's button look.
+  .item-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    min-height: 26px;
+    margin: 0;
+    padding: 2px 8px;
+    border: none;
+    border-bottom: 1px solid $c-faint;
+    border-radius: 0;
+    background: rgba($c-secondary, 0.08);
+    box-shadow: none;
+    color: $c-primary;
+    font-family: $font-primary;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+
+    &:hover { background: rgba($c-secondary, 0.16); }
+
+    i { width: 12px; font-size: 10px; transition: transform 0.15s; }
+  }
+
+  .item-group-count { font-weight: normal; opacity: 0.75; }
+
+  &.collapsed {
+    .item-group-items { display: none; }
+    .item-group-header i { transform: rotate(-90deg); }
+  }
+
+  &.tier-basic > .item-group-header { border-left: 3px solid #bf9000; }
+  &.tier-intermediate > .item-group-header { border-left: 3px solid #38761d; }
+  &.tier-expert > .item-group-header { border-left: 3px solid #3d85c6; }
+  &.tier-master > .item-group-header { border-left: 3px solid #674ea7; }
+  &.tier-legendary > .item-group-header { border-left: 3px solid #cc0000; }
+}
+
 // Maneuvers: a coloured edge per tier (the Maneuvers v2 key), dimmed once a Limited use is spent.
 .maneuver-row {
   border-left: 3px solid transparent;
@@ -193,6 +245,9 @@
   &.used { opacity: 0.5; }
 
   .maneuver-use { cursor: pointer; }
+
+  // Separate the tags ("Unarmed, Reach -1").
+  .item-tags .tag:not(:last-child)::after { content: ', '; }
 }
 
 .tempo-resource {
