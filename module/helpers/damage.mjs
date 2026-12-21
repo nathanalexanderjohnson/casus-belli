@@ -1,10 +1,11 @@
 /**
  * Damage from an attack that got past a defense:
  *   weapon damage (Swing → swing damage, Thrust → thrust damage, shields and ranged → damage)
- *   + half Strength (full Strength with Brutal) + successes over the defender (+ Vulnerable),
+ *   + half Strength rounded up (full Strength with Brutal) + successes over the defender (+ Vulnerable),
  * minus the defender's armor at the hit location for that damage type (AP X reduces Hard armor).
  * The hit location is the attack's final die; the result becomes a Wound (bleeding unless blunt).
  */
+import { naturalArmor } from './armor.mjs';
 import { splitTraits } from './equipment.mjs';
 import { findCondition, vulnerableRank } from './conditions.mjs';
 
@@ -86,16 +87,23 @@ export function brutalSource(attacker, { weapon, unarmed, ranged }) {
   return null;
 }
 
-/** Equipped armor covering a location: its AV against the damage type, with AP reducing the Hard pieces. */
+/**
+ * The armor protecting a location against a damage type. Worn layers don't add together: only the
+ * best piece counts, as in the sheet's armor tracker. Natural armor adds to it. AP reduces Hard
+ * armor, so the best piece is the one that leaves the most protection once AP is taken off.
+ */
 export function armorAt(defender, location, type, ap = 0) {
   const loc = config().bodyLocations.find((l) => l.label === location);
-  const field = `av${type}`;
-  const pieces = (defender?.items ?? []).filter((i) => i.type === 'armor' && i.system.equipped && loc && i.system[loc.field])
-    .map((i) => ({ name: i.name, av: Number(i.system[field]) || 0, hard: splitTraits(i.system.traits).some((t) => t.toLowerCase() === 'hard') }));
-  const hard = pieces.filter((p) => p.hard).reduce((n, p) => n + p.av, 0);
-  const soft = pieces.filter((p) => !p.hard).reduce((n, p) => n + p.av, 0);
-  const apUsed = Math.min(ap, hard);
-  return { pieces, total: soft + hard - apUsed, apUsed };
+  if (!loc) return { pieces: [], total: 0, apUsed: 0 };
+  const worn = defender.items.filter((i) => i.type === 'armor' && i.system.equipped && i.system[loc.field])
+    .map((i) => ({ name: i.name, av: Number(i.system[`av${type}`]) || 0, hard: splitTraits(i.system.traits).some((t) => t.toLowerCase() === 'hard') }));
+  const natural = naturalArmor(defender, loc.field);
+  const sum = (pieces) => pieces.reduce((n, p) => n + p.av, 0);
+  const options = (worn.length ? worn.map((piece) => [piece, ...natural]) : [natural]).map((pieces) => {
+    const apUsed = Math.min(ap, sum(pieces.filter((p) => p.hard)));
+    return { pieces, total: sum(pieces) - apUsed, apUsed };
+  });
+  return options.reduce((best, option) => (option.total > best.total ? option : best));
 }
 
 /**
@@ -113,9 +121,9 @@ export function computeDamage({ attacker, defender, attack, over, location, extr
   const override = config().maneuverDamage[attack.maneuver] ?? {};
   const brutal = brutalSource(attacker, weaponDamage);
   const str = Number(attacker?.system.attributes?.str?.value ?? 0);
-  const strength = brutal ? str : Math.floor(str / 2);
+  const strength = brutal ? str : Math.ceil(str / 2);
   const parts = [{ label: `${weaponDamage.label}: ${weaponDamage.amount}${weaponDamage.type}`, value: weaponDamage.amount }];
-  parts.push({ label: brutal ? `Strength ${str} (Brutal: ${brutal})` : `Half Strength (${str} ÷ 2)`, value: strength });
+  parts.push({ label: brutal ? `Strength ${str} (Brutal: ${brutal})` : `Half Strength (${str} ÷ 2, rounded up)`, value: strength });
   parts.push({ label: `Successes over the defense`, value: over });
   if (override.bonus) parts.push({ label: attack.maneuver, value: override.bonus });
   if (weaponDamage.unarmed && hasItem(attacker, 'technique', "Ninja's Fury")) {

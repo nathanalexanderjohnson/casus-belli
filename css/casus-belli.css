@@ -1151,6 +1151,69 @@
   flex: 0 0 100px;
   padding: 0 8px;
 }
+.casus-belli .item-group {
+  list-style: none;
+}
+.casus-belli .item-group .item-group-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.casus-belli .item-group .item-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 26px;
+  margin: 0;
+  padding: 2px 8px;
+  border: none;
+  border-bottom: 1px solid rgba(123, 43, 39, 0.38);
+  border-radius: 0;
+  background: rgba(123, 43, 39, 0.08);
+  box-shadow: none;
+  color: #5d4138;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.casus-belli .item-group .item-group-header:hover {
+  background: rgba(123, 43, 39, 0.16);
+}
+.casus-belli .item-group .item-group-header i {
+  width: 12px;
+  font-size: 10px;
+  transition: transform 0.15s;
+}
+.casus-belli .item-group .item-group-count {
+  font-weight: normal;
+  opacity: 0.75;
+}
+.casus-belli .item-group.collapsed .item-group-items {
+  display: none;
+}
+.casus-belli .item-group.collapsed .item-group-header i {
+  transform: rotate(-90deg);
+}
+.casus-belli .item-group.tier-basic > .item-group-header {
+  border-left: 3px solid #bf9000;
+}
+.casus-belli .item-group.tier-intermediate > .item-group-header {
+  border-left: 3px solid #38761d;
+}
+.casus-belli .item-group.tier-expert > .item-group-header {
+  border-left: 3px solid #3d85c6;
+}
+.casus-belli .item-group.tier-master > .item-group-header {
+  border-left: 3px solid #674ea7;
+}
+.casus-belli .item-group.tier-legendary > .item-group-header {
+  border-left: 3px solid #cc0000;
+}
 .casus-belli .maneuver-row {
   border-left: 3px solid transparent;
 }
@@ -1174,6 +1237,9 @@
 }
 .casus-belli .maneuver-row .maneuver-use {
   cursor: pointer;
+}
+.casus-belli .maneuver-row .item-tags .tag:not(:last-child)::after {
+  content: ", ";
 }
 .casus-belli .tempo-resource .toggle-tempo {
   font-size: 18px;

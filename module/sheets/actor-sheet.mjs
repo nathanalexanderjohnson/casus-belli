@@ -5,6 +5,7 @@ import {
 import { formatRollContent, openRollDialog } from '../helpers/rolls.mjs';
 import { endScene, rest } from '../helpers/scene-rest.mjs';
 import { useManeuver } from '../helpers/maneuvers.mjs';
+import { ironSkinArmor, naturalArmor } from '../helpers/armor.mjs';
 import {
   bloodlineLabel,
   canDrawFromBeast,
@@ -193,6 +194,30 @@ export class CasusBelliActorSheet extends ActorSheet {
     if (this.actor.system.isMiko) context.miko = this._prepareMikoContext();
     if (this.actor.system.isSamurai) context.samurai = this._prepareSamuraiContext();
     return context;
+  }
+
+  /**
+   * Split a list into labelled groups that can be collapsed on the sheet. Empty groups are left out,
+   * and anything with an unknown key goes to a last "Other" group.
+   * @param {string} list                     Which list this is (part of the saved collapsed state's key)
+   * @param {Record<string, string>} labels   Group key → label, in display order
+   * @param {object[]} items
+   * @param {(item: object) => string} keyOf
+   * @returns {{key: string, id: string, label: string, collapsed: boolean, items: object[]}[]}
+   * @private
+   */
+  _collapsibleGroups(list, labels, items, keyOf) {
+    const saved = game.user.getFlag('casus-belli', 'collapsedGroups')?.[this.actor.id] ?? {};
+    return Object.entries({ ...labels, other: 'Other' }).map(([key, label]) => {
+      const id = `${list}-${key}`;
+      return {
+        key,
+        id,
+        label,
+        collapsed: Boolean(saved[id]),
+        items: items.filter((i) => (keyOf(i) in labels ? keyOf(i) : 'other') === key),
+      };
+    }).filter((g) => g.items.length);
   }
 
   /**
@@ -427,6 +452,7 @@ export class CasusBelliActorSheet extends ActorSheet {
         name: item.name,
         img: item.img,
         rank: tech.rank,
+        elementKey: tech.element,
         element: tech.element !== 'none' ? config.elements[tech.element] : '',
         cost: status.cost,
         roll: tech.roll !== 'none' ? config.techniqueRolls[tech.roll] : '',
@@ -444,6 +470,13 @@ export class CasusBelliActorSheet extends ActorSheet {
       };
       if (!tech.learned) training.push(entry);
       else (groups[tech.category] ?? groups.ninjutsu).techniques.push(entry);
+    }
+
+    // Ninjutsu is split by element (each can be collapsed); the other categories are one plain list.
+    for (const group of Object.values(groups)) {
+      if (group.key === 'ninjutsu') {
+        group.sections = this._collapsibleGroups('ninjutsu', { ...config.elements, none: 'No Element' }, group.techniques, (t) => t.elementKey);
+      } else group.sections = group.techniques.length ? [{ items: group.techniques }] : [];
     }
 
     // Only show the bloodline group when the character has a bloodline.
@@ -500,6 +533,7 @@ export class CasusBelliActorSheet extends ActorSheet {
       sealedExhaustion: Boolean(system.chakra?.sealedExhaustion),
       exhaustionWeeks: system.chakraExhaustion?.weeks ?? 0,
       surgeCost: config.chakra.surgeCost,
+      ironSkin: ironSkinArmor(actor),
       skills,
       affinities,
       divineLineage: bloodline?.bloodline === 'divineLineage',
@@ -606,10 +640,6 @@ export class CasusBelliActorSheet extends ActorSheet {
       chest: makeZone(),
       legs:  makeZone(),
     };
-    const hasAnyEquippedArmor = armors.some((armor) => armor.system.equipped);
-    const fullSamuraiBonus = 1 + (this.actor.system.arcaneMight ?? 0);
-    // Steel Body on armored locations: half the natural armor, rounded up.
-    const partialSamuraiBonus = Math.ceil(fullSamuraiBonus / 2);
 
     for (const armor of armors) {
       if (!armor.system.equipped) continue;
@@ -628,41 +658,13 @@ export class CasusBelliActorSheet extends ActorSheet {
       }
     }
 
-    if (this.actor.system.magicType === 'samurai') {
-      const locationMap = {
-        head: 'Head',
-        arms: 'Arms',
-        chest: 'Chest',
-        legs: 'Legs',
-      };
-
-      for (const [locationKey, locationLabel] of Object.entries(locationMap)) {
-        const zone = armorTracker[locationKey];
-        const covered = armors.some((armor) => {
-          if (!armor.system.equipped) return false;
-          const locationKeyName = `location${locationLabel}`;
-          return Boolean(armor.system[locationKeyName]);
-        });
-
-        const bonus = covered
-          ? partialSamuraiBonus
-          : fullSamuraiBonus;
-
-        zone.avb += bonus;
-        zone.avp += bonus;
-        zone.avs += bonus;
-      }
-    }
-
-    // Harai Spellblade: natural armor of 1 + Arcane Might on every location, but only while the
-    // Miko wears no armor at all (they fight in priestess robes). Unlike the Samurai's bonus,
-    // it does not stack with worn armor.
-    if (this.actor.system.isMiko && this.actor.system.tradition === 'harai' && !hasAnyEquippedArmor) {
-      const bonus = 1 + (this.actor.system.arcaneMight ?? 0);
-      for (const zone of Object.values(armorTracker)) {
-        zone.avb += bonus;
-        zone.avp += bonus;
-        zone.avs += bonus;
+    // Natural armor (Steel Body, Spellblade, Iron Skin) adds to whatever is worn.
+    for (const { label, field } of CONFIG.CASUSBELLI.bodyLocations) {
+      const zone = armorTracker[label.toLowerCase()];
+      for (const { av } of naturalArmor(this.actor, field)) {
+        zone.avb += av;
+        zone.avp += av;
+        zone.avs += av;
       }
     }
 
@@ -676,6 +678,7 @@ export class CasusBelliActorSheet extends ActorSheet {
     const tierIndex = (m) => (tierOrder.indexOf(m.system.tier) + tierOrder.length + 1) % (tierOrder.length + 1);
     maneuvers.sort((a, b) => tierIndex(a) - tierIndex(b) || a.name.localeCompare(b.name));
     context.maneuvers = maneuvers;
+    context.maneuverGroups = this._collapsibleGroups('maneuvers', CONFIG.CASUSBELLI.maneuverTiers, maneuvers, (m) => m.system.tier);
     context.wounds = wounds;
     context.boons = boons;
     context.banes = banes;
@@ -703,6 +706,17 @@ export class CasusBelliActorSheet extends ActorSheet {
       const li = $(ev.currentTarget).parents('.item');
       const item = this.actor.items.get(li.data('itemId'));
       this._postItemToChat(item);
+    });
+
+    // Collapse or expand a group (maneuver tier, ninjutsu element). Remembered per user and actor.
+    // Foundry disables every button on a read-only sheet; these stay usable.
+    html.find('.item-group-header').prop('disabled', false);
+    html.on('click', '.item-group-header', (ev) => {
+      ev.preventDefault();
+      const group = ev.currentTarget.closest('.item-group');
+      const collapsed = group.classList.toggle('collapsed');
+      ev.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+      game.user.setFlag('casus-belli', `collapsedGroups.${this.actor.id}.${group.dataset.groupId}`, collapsed);
     });
 
     // -------------------------------------------------------------
